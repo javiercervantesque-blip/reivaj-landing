@@ -17,8 +17,8 @@
   var firma = null;
   var seguroNodo = null;
   var $ = function (id) { return document.getElementById(id); };
-  // Alergias, padecimientos y medicamentos no son obligatorios: vacío = ninguno.
-  var NINGUNO = { alergias: 'Ninguna', padecimientos: 'Ninguno', medicamentos: 'Ninguno' };
+  // Alergias, padecimientos, medicamentos y servicio médico no son obligatorios: vacío = ninguno.
+  var NINGUNO = { alergias: 'Ninguna', padecimientos: 'Ninguno', medicamentos: 'Ninguno', servicio: 'Ninguno' };
   var v = function (n) { var x = R.valor(form, n); return x === '' && NINGUNO[n] ? NINGUNO[n] : x; };
 
   // ─── Catálogos ──────────────────────────────────────────────────────
@@ -155,7 +155,6 @@
     },
     4: {
       sangre: function (x) { return Boolean(x) || 'Elija una opción (puede ser «No lo sé»).'; },
-      servicio: function (x) { return Boolean(x) || 'Elija una opción (puede ser «Ninguno»).'; },
       consentimientoSalud: function (x) { return x === true || 'Sin este consentimiento no podemos inscribirlo: la ley lo pide para los datos de salud.'; }
     },
     5: (function () {

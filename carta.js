@@ -8,8 +8,8 @@
   var cargada = Date.now();
   var form = document.getElementById('formCarta');
   var $ = function (id) { return document.getElementById(id); };
-  // Alergias, padecimientos y medicamentos no son obligatorios: vacío = ninguno.
-  var NINGUNO = { alergias: 'Ninguna', padecimientos: 'Ninguno', medicamentos: 'Ninguno' };
+  // Alergias, padecimientos, medicamentos y servicio médico no son obligatorios: vacío = ninguno.
+  var NINGUNO = { alergias: 'Ninguna', padecimientos: 'Ninguno', medicamentos: 'Ninguno', servicio: 'Ninguno' };
   var v = function (n) { var x = R.valor(form, n); return x === '' && NINGUNO[n] ? NINGUNO[n] : x; };
   var firma = null;
 
@@ -26,11 +26,11 @@
   var C = window.CARTA_SEGURIDAD;
   var CAMPOS = C.secciones.filter(function (s) { return s.campos; })[0].campos;
   var NOMBRES = ['alergias', 'padecimientos', 'medicamentos', 'servicio', 'afiliacion'];
-  var AYUDA = ['Si no tiene, déjelo en blanco', 'Si no tiene, déjelo en blanco', 'Si no toma, déjelo en blanco', 'IMSS, ISSSTE, seguro, hospital… o: ninguno', 'Si aplica'];
+  var AYUDA = ['Si no tiene, déjelo en blanco', 'Si no tiene, déjelo en blanco', 'Si no toma, déjelo en blanco', 'IMSS, ISSSTE, seguro, hospital… Si no tiene, déjelo en blanco', 'Si aplica'];
   var seccion4 = R.el('div', { clase: 'grupo' }, CAMPOS.map(function (t, i) {
     return R.el('div', { clase: 'field' }, [
       R.el('label', { for: NOMBRES[i], texto: t }),
-      R.el('input', { id: NOMBRES[i], name: NOMBRES[i], placeholder: AYUDA[i], required: i === 3 }),
+      R.el('input', { id: NOMBRES[i], name: NOMBRES[i], placeholder: AYUDA[i] }),
       R.el('p', { clase: 'error', 'data-error-for': NOMBRES[i] })
     ]);
   }));
@@ -86,7 +86,6 @@
     e2Telefono: function (x) { return !x || Boolean(R.telefono10(x)) || 'El teléfono debe tener 10 dígitos.'; },
     sangre: function (x) { return Boolean(x) || 'Elija una opción (puede ser «No lo sé»).'; },
     seguro: function (x) { return Boolean(x) || 'Indique si contrata el seguro.'; },
-    servicio: texto(2, 'Escriba cuál, o «ninguno».'),
     consentimientoSalud: function (x) { return x === true || 'Sin este consentimiento no podemos guardar sus datos de salud.'; },
     firma: function () { return firma.valida() || 'Firme en el recuadro con el dedo.'; },
     leida: function (x) { return x === true || 'Confirme que leyó la carta.'; },
