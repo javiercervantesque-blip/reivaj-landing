@@ -13,7 +13,7 @@
 
   var PARENTESCOS = ['Madre', 'Padre', 'Abuela', 'Abuelo', 'Tía', 'Tío', 'Hermana', 'Hermano', 'Tutor legal', 'Otro'];
   form.querySelectorAll('[data-parentescos]').forEach(function (s) {
-    s.appendChild(R.el('option', { value: '', texto: 'Elige' }));
+    s.appendChild(R.el('option', { value: '', texto: 'Elija' }));
     PARENTESCOS.forEach(function (p) { s.appendChild(R.el('option', { value: p, texto: p })); });
   });
 
@@ -24,7 +24,7 @@
   var C = window.CARTA_SEGURIDAD;
   var CAMPOS = C.secciones.filter(function (s) { return s.campos; })[0].campos;
   var NOMBRES = ['alergias', 'padecimientos', 'medicamentos', 'servicio', 'afiliacion'];
-  var AYUDA = ['Si no se conocen, escribe: ninguna', 'O: ninguno', 'O: ninguno', 'IMSS, ISSSTE, seguro, hospital… o: ninguno', 'Si aplica'];
+  var AYUDA = ['Si no se conocen, escriba: ninguna', 'O: ninguno', 'O: ninguno', 'IMSS, ISSSTE, seguro, hospital… o: ninguno', 'Si aplica'];
   var seccion4 = R.el('div', { clase: 'grupo' }, CAMPOS.map(function (t, i) {
     return R.el('div', { clase: 'field' }, [
       R.el('label', { for: NOMBRES[i], texto: t }),
@@ -73,25 +73,25 @@
 
   var texto = function (min, msg) { return function (x) { return String(x).length >= min || msg; }; };
   var REGLAS = {
-    alumno: texto(5, 'Escribe su nombre completo.'),
-    nacimiento: function (x) { var e = edadDe(x); return (e !== null && e >= 3 && e <= 25) || 'Revisa la fecha de nacimiento.'; },
-    firmante: texto(5, 'Escribe tu nombre completo.'),
-    parentesco: function (x) { return Boolean(x) || 'Elige el parentesco.'; },
-    telefono: function (x) { return Boolean(R.telefono10(x)) || 'Escribe un WhatsApp de 10 dígitos.'; },
-    e1Nombre: texto(3, 'Escribe el nombre.'),
-    e1Parentesco: texto(3, 'Escribe el parentesco.'),
-    e1Telefono: function (x) { return Boolean(R.telefono10(x)) || 'Escribe un teléfono de 10 dígitos.'; },
+    alumno: texto(5, 'Escriba el nombre completo del alumno.'),
+    nacimiento: function (x) { var e = edadDe(x); return (e !== null && e >= 3 && e <= 25) || 'Revise la fecha de nacimiento.'; },
+    firmante: texto(5, 'Escriba su nombre completo.'),
+    parentesco: function (x) { return Boolean(x) || 'Elija el parentesco.'; },
+    telefono: function (x) { return Boolean(R.telefono10(x)) || 'Escriba un WhatsApp de 10 dígitos.'; },
+    e1Nombre: texto(3, 'Escriba el nombre.'),
+    e1Parentesco: texto(3, 'Escriba el parentesco.'),
+    e1Telefono: function (x) { return Boolean(R.telefono10(x)) || 'Escriba un teléfono de 10 dígitos.'; },
     e2Telefono: function (x) { return !x || Boolean(R.telefono10(x)) || 'El teléfono debe tener 10 dígitos.'; },
-    sangre: function (x) { return Boolean(x) || 'Elige una opción (puede ser «No lo sé»).'; },
-    seguro: function (x) { return Boolean(x) || 'Elige si contratas el seguro.'; },
-    alergias: texto(2, 'Escribe cuáles, o «ninguna».'),
-    padecimientos: texto(2, 'Escribe cuáles, o «ninguno».'),
-    medicamentos: texto(2, 'Escribe cuáles, o «ninguno».'),
-    servicio: texto(2, 'Escribe cuál, o «ninguno».'),
+    sangre: function (x) { return Boolean(x) || 'Elija una opción (puede ser «No lo sé»).'; },
+    seguro: function (x) { return Boolean(x) || 'Indique si contrata el seguro.'; },
+    alergias: texto(2, 'Escriba cuáles, o «ninguna».'),
+    padecimientos: texto(2, 'Escriba cuáles, o «ninguno».'),
+    medicamentos: texto(2, 'Escriba cuáles, o «ninguno».'),
+    servicio: texto(2, 'Escriba cuál, o «ninguno».'),
     consentimientoSalud: function (x) { return x === true || 'Sin este consentimiento no podemos guardar sus datos de salud.'; },
-    firma: function () { return firma.valida() || 'Firma en el recuadro con el dedo.'; },
-    leida: function (x) { return x === true || 'Confirma que leíste la carta.'; },
-    firmaElectronica: function (x) { return x === true || 'Confirma tu firma electrónica.'; }
+    firma: function () { return firma.valida() || 'Firme en el recuadro con el dedo.'; },
+    leida: function (x) { return x === true || 'Confirme que leyó la carta.'; },
+    firmaElectronica: function (x) { return x === true || 'Confirme su firma electrónica.'; }
   };
   form.addEventListener('change', function (e) {
     var r = REGLAS[e.target.name];
@@ -138,12 +138,12 @@
       r = await window.Buzon.enviar('carta', { enviado: cuando.toISOString(), datos: datos }, { hp: v('sitio'), t: Date.now() - cargada });
       r.datos = datos;
     } catch (err) {
-      r = { ok: false, error: 'No se pudo preparar el envío. Intenta otra vez.' };
+      r = { ok: false, error: 'No se pudo preparar el envío. Intente de nuevo.' };
     }
     boton.disabled = false;
     boton.textContent = 'Firmar y enviar';
     if (!r.ok) {
-      $('nota').textContent = (r.error || 'No se pudo enviar.') + ' Si sigue fallando, escríbenos por WhatsApp.';
+      $('nota').textContent = (r.error || 'No se pudo enviar.') + ' Si el problema continúa, escríbanos por WhatsApp.';
       $('nota').classList.add('form__note--mal');
       return;
     }
@@ -158,4 +158,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   $('guardarCopia').addEventListener('click', function () { window.print(); });
+  // El botón viene apagado en el HTML: así, si alguien da Enter antes de que
+  // cargue este script, el navegador no manda el formulario por su cuenta.
+  if (conectado) $('enviar').disabled = false;
 })();

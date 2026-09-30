@@ -16,7 +16,7 @@
     var lienzo = R.el('canvas', { 'aria-label': 'Espacio para firmar con el dedo o el mouse', role: 'img' });
     caja.appendChild(lienzo);
     caja.appendChild(R.el('div', { clase: 'firma__linea' }));
-    caja.appendChild(R.el('div', { clase: 'firma__guia', texto: 'Firma aquí con el dedo' }));
+    caja.appendChild(R.el('div', { clase: 'firma__guia', texto: 'Firme aquí con el dedo' }));
     var borrar = R.el('button', { type: 'button', texto: 'Borrar y volver a firmar' });
     var estado = R.el('span', { texto: '' });
     contenedor.appendChild(caja);
@@ -180,7 +180,7 @@
       });
       if (s.campos && opciones.seccion4) cont.appendChild(opciones.seccion4);
     });
-    cont.appendChild(R.el('p', { clase: 'carta__lo-llena', texto: C.cierre + ' La copia te la llevas al enviar.' }));
+    cont.appendChild(R.el('p', { clase: 'carta__lo-llena', texto: C.cierre + ' Recibe su copia al enviar.' }));
   }
 
   // Las dos opciones del seguro, con el texto exacto de la carta.

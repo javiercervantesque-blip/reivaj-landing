@@ -1,5 +1,5 @@
 /* =========================================================
-   REIVAJ · Enjoy Gymnastics — Landing page
+   REIVAJ Gimnasia — Landing page
    Paleta: azul marino del logo, dorado como acento, papel hueso.
    El hueso permite que tarjetas y formulario vayan en blanco puro,
    invirtiendo la jerarquía: papel cálido, superficies elevadas claras.
@@ -16,7 +16,8 @@
   --navy-deep:  #0A1530;   /* pie */
   --navy-700:   #1C2F55;
   --gold:       #C9A227;   /* acento: botones, arcos, detalles */
-  --gold-dark:  #8A6E12;   /* dorado legible en texto pequeño sobre hueso */
+  --gold-dark:  #7F6510;   /* dorado legible en texto pequeño sobre hueso, hueso profundo y tinte (≥4.5:1) */
+  --gold-text:  #A07F14;   /* dorado para texto grande sobre claro (≥3:1); #C9A227 no llega */
   --gold-light: #E3C55C;   /* dorado sobre fondo marino */
   --gold-soft:  #F3EBD5;   /* tinte para etiquetas y fondos suaves */
 
@@ -87,7 +88,7 @@ em{
 
 .wrap{ width:100%; max-width:var(--wrap); margin-inline:auto; padding-inline:var(--pad); }
 
-/* Etiqueta con el ritmo de "ENJOY GYMNASTICS" */
+/* Etiqueta con el ritmo de "GIMNASIA" */
 .eyebrow{
   font-family:var(--ff-display);
   font-size:.74rem; font-weight:700; letter-spacing:.2em;
@@ -106,35 +107,14 @@ em{
 :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:4px; }
 
 /* ---------- Marca ----------
-   El texto del badge SVG lleva atributos de presentación en el HTML:
-   <use> clona a un shadow tree donde el CSS del documento no aplica. */
-.brand{ display:inline-flex; align-items:center; gap:11px; text-decoration:none; }
-/* El logo no lleva fondo: hereda el color de su contenedor. Blanco sobre
-   marino (nav, pie, cierre), marino sobre el papel hueso (hero). */
-.brand__mark{ width:40px; height:40px; flex:none; }
-/* El lockup completo hereda el color desde .brand, que lo propaga al aro
-   (currentColor en el SVG) y al wordmark enmascarado. */
+   Logo oficial en assets/logo-reivaj.svg, sacado de los vectores .ai:
+   reivaj-wordmark (REIVAJ con GIMNASIA debajo) y reivaj-logo (aro circular).
+   Aro y letras van en currentColor; el arco conserva el azul de la marca. */
+.brand{ display:inline-flex; align-items:center; text-decoration:none; }
 .nav .brand, .footer .brand{ color:#fff; }
 .cta__mark{ color:#fff; }
-.brand__badge{ color:var(--navy); }
-.brand__text{ display:flex; flex-direction:column; line-height:1; }
-
-/* El wordmark real se usa como máscara: el canal alfa del PNG define la
-   forma y background-color la pinta. Así conserva las letterforms originales
-   y toma el color del contexto, sin necesitar un archivo por color.
-   El PNG mide 810x340 e incluye el tagline; con mask-size al ancho del
-   contenedor y alto recortado se muestra solo la palabra REIVAJ. */
-.brand__word{
-  display:block; width:108px; height:34px;
-  background-color:currentColor;
-  -webkit-mask:url("assets/logo-wordmark.png") left top / 108px auto no-repeat;
-          mask:url("assets/logo-wordmark.png") left top / 108px auto no-repeat;
-}
-.brand__tag{
-  font-family:var(--ff-display); font-size:.55rem; font-weight:600;
-  letter-spacing:.26em; text-transform:uppercase;
-  color:var(--gold-light); margin-top:6px;
-}
+.brand__logo{ display:block; height:44px; width:auto; aspect-ratio:1195.8/392.7; }
+.footer .brand__logo{ height:52px; }
 
 /* ---------- Botones ---------- */
 .btn{
@@ -221,6 +201,7 @@ em{
   display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(36px, 6vw, 72px); align-items:center;
 }
 .hero h1{ color:var(--ink); margin-bottom:.4em; }
+.hero h1 em{ color:var(--gold-text); }
 .hero .lead{ font-size:1.12rem; color:var(--ink-mute); margin-bottom:2rem; }
 
 .hero__actions{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:2rem; }
@@ -261,19 +242,12 @@ em{
   color:var(--gold-dark); opacity:.75; text-align:center;
 }
 .photo--hero{ aspect-ratio:4/5; }
-/* Lockup circular: aro vectorial con el wordmark real enmascarado dentro.
-   Aquí sí se muestra completo, con tagline, porque el tamaño lo permite. */
+/* Lockup circular: el logo oficial completo, con aro, arco y GIMNASIA. */
 .lockup{
   position:relative; width:76%; aspect-ratio:1;
   display:grid; place-items:center; color:var(--navy);
 }
-.lockup__ring{ position:absolute; inset:0; width:100%; height:100%; }
-.lockup__word{
-  width:58%; aspect-ratio:810/340;
-  background-color:currentColor;
-  -webkit-mask:url("assets/logo-wordmark.png") center/contain no-repeat;
-          mask:url("assets/logo-wordmark.png") center/contain no-repeat;
-}
+.lockup__logo{ width:100%; height:100%; }
 .photo--tall{ aspect-ratio:3/4; grid-row:span 2; }
 .photo--short{ aspect-ratio:4/3; }
 
@@ -308,7 +282,7 @@ em{
   padding:32px 28px 30px; display:flex; flex-direction:column;
   transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
 }
-.card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--gold); }
+@media (hover:hover){ .card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--gold); } }
 .card__age{
   display:inline-block; align-self:flex-start;
   font-family:var(--ff-display);
@@ -347,7 +321,7 @@ em{
 .step:hover{ background:var(--gold-soft); }
 .step__num{
   display:block; font-family:var(--ff-display); font-style:italic; font-weight:800;
-  font-size:1.7rem; color:var(--gold); margin-bottom:14px; letter-spacing:-.03em;
+  font-size:1.7rem; color:var(--gold-text); margin-bottom:14px; letter-spacing:-.03em;
 }
 .step h3{ font-size:1.08rem; }
 .step p{ font-size:.92rem; color:var(--ink-mute); margin:0; }
@@ -412,16 +386,16 @@ em{
 .field label, .field .label{
   display:block; font-size:.83rem; font-weight:600; color:var(--navy); margin-bottom:7px;
 }
-.field label span[aria-hidden]{ color:var(--gold); }
+.field label span[aria-hidden]{ color:var(--gold-dark); }
 .opt{ font-weight:400; color:var(--ink-mute); }
 
 .field input, .field select, .field textarea{
-  width:100%; padding:13px 15px; font:inherit; font-size:.94rem; color:var(--ink);
+  width:100%; padding:13px 15px; font:inherit; font-size:16px; color:var(--ink);   /* menos de 16px y el iPhone hace zoom */
   background:var(--paper-2); border:1.5px solid var(--line); border-radius:var(--radius);
   transition:border-color .2s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease);
 }
 .field textarea{ resize:vertical; min-height:84px; }
-.field input::placeholder, .field textarea::placeholder{ color:#8A94AC; }
+.field input::placeholder, .field textarea::placeholder{ color:var(--ink-mute); }
 .field input:focus, .field select:focus, .field textarea:focus{
   outline:none; background:var(--surface); border-color:var(--gold);
   box-shadow:0 0 0 3px rgba(201,162,39,.25);
@@ -447,7 +421,7 @@ em{
   font-size:.87rem; font-weight:600; cursor:pointer; background:var(--paper-2); color:var(--ink-soft);
   transition:all .2s var(--ease);
 }
-.chip span:hover{ border-color:var(--gold); color:var(--gold); }
+@media (hover:hover){ .chip span:hover{ border-color:var(--gold); color:var(--gold-dark); } }
 .chip input:checked + span{ background:var(--gold); border-color:var(--gold-dark); color:var(--navy); }
 .chip input:focus-visible + span{ outline:2px solid var(--navy); outline-offset:2px; }
 
@@ -477,7 +451,7 @@ em{
   font-family:var(--ff-display); font-weight:700; color:var(--navy); font-size:1.02rem; letter-spacing:-.02em;
 }
 .faq summary::-webkit-details-marker{ display:none; }
-.faq summary:hover{ color:var(--gold); }
+@media (hover:hover){ .faq summary:hover{ color:var(--gold-dark); } }
 .faq summary::after{
   content:""; position:absolute; right:8px; top:50%; width:11px; height:11px;
   border-right:2.2px solid var(--gold); border-bottom:2.2px solid var(--gold);
@@ -499,7 +473,7 @@ em{
 .cta__arcs{ position:absolute; inset:0; }
 .cta__arcs svg{ width:100%; height:100%; }
 .cta__inner{ position:relative; text-align:center; max-width:620px; margin-inline:auto; }
-.cta__mark{ width:66px; height:66px; margin:0 auto 26px; display:block; }
+.cta__mark{ width:132px; height:132px; margin:0 auto 26px; display:block; }
 .cta h2{ color:#fff; }
 .cta p{ color:rgba(255,255,255,.75); margin-bottom:2rem; }
 
@@ -588,7 +562,6 @@ em{
   *{ animation:none !important; transition:none !important; }
   html{ scroll-behavior:auto; }
   .reveal, .js .reveal{ opacity:1; transform:none; }
-  .fab{ transform:none; }
 }
 
 /* =========================================================
@@ -624,6 +597,24 @@ em{
   color:rgba(255,255,255,.8);
 }
 .cards--tres{ grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); }
+.horario__fila span[role="cell"]{ font-weight:600; color:var(--gold-dark); }
+.horario__fila span.vacio{ color:var(--line); font-weight:400; }
+.checks strong{ color:var(--navy); font-weight:600; }
+.checks--dos.grupos{ margin-top:0; }
+.nota-centro{
+  max-width:640px; margin:0 auto clamp(34px,4vw,48px); text-align:center;
+  font-size:.88rem; color:var(--ink-mute);
+}
+.precios{ margin-bottom:0; }
+.precio{ margin:0 0 12px; font-size:.95rem; color:var(--ink-mute); }
+.precio strong{
+  font-family:var(--ff-display); font-style:italic; font-weight:800;
+  font-size:clamp(2.4rem,4vw,3rem); letter-spacing:-.04em; line-height:1; color:var(--navy);
+  margin-right:4px;
+}
+.card--dark .precio{ color:rgba(255,255,255,.75); }
+.card--dark .precio strong{ color:var(--gold-light); }
+.section__lead .link-arrow{ display:inline; }
 
 .checks--dos{
   display:grid; grid-template-columns:1fr 1fr; gap:6px 36px;
@@ -643,6 +634,7 @@ em{
 .chip--dia b{ display:block; font-family:var(--ff-display); font-size:1.25rem; font-weight:800; color:var(--navy); }
 .chip--dia input:checked + span small, .chip--dia input:checked + span b{ color:var(--navy); }
 .field__ayuda{ font-size:.8rem; color:var(--ink-mute); margin:8px 0 0; }
+.chips--dias .sin-fechas{ grid-column:1 / -1; margin:0; font-size:.9rem; color:var(--ink-soft); }
 .form__note--mal{ color:#C42B2B; font-weight:600; }
 .trampa{ position:absolute !important; left:-10000px; width:1px; height:1px; overflow:hidden; }
 .consent a{ color:var(--gold-dark); }
@@ -786,5 +778,35 @@ em{
 
 @media (max-width:760px){
   .field-row--3{ grid-template-columns:1fr; gap:0; }
-  .navegacion .btn{ flex:1; min-width:0; }
+  /* Atrás y el botón principal: sin el relleno ancho de .btn, y más espacio
+     al principal para que «Enviar inscripción» no quede de orilla a orilla. */
+  .navegacion .btn{ flex:1; min-width:0; padding-inline:12px; }
+  .navegacion #siguiente, .navegacion #enviar{ flex:2; }
+  .navegacion > span:empty{ display:none; }
+  /* Una tabla ancha del aviso se desplaza dentro de su tarjeta, no mueve la página. */
+  .legal table{ display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; }
 }
+
+/* WhatsApp flotante: «¿Desea hablar con alguien?» en toda la página */
+.wa-flotante{
+  position:fixed; right:20px; bottom:20px; z-index:95;
+  display:flex; align-items:center; gap:10px;
+  padding:10px 18px 10px 10px; border-radius:999px;
+  background:var(--navy); color:#fff; text-decoration:none;
+  border:1.5px solid var(--gold);
+  font-size:.88rem; font-weight:600;
+  box-shadow:0 10px 30px rgba(16,30,60,.35);
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.wa-flotante:hover{ transform:translateY(-3px); box-shadow:0 14px 34px rgba(16,30,60,.42); }
+.wa-flotante svg{
+  width:38px; height:38px; flex:none; padding:7px; border-radius:50%;
+  background:var(--gold); color:var(--navy);
+}
+@media (max-width:760px){
+  .wa-flotante{ right:16px; bottom:84px; padding:8px; }
+  .wa-flotante span{ display:none; }
+  .wa-flotante svg{ width:44px; height:44px; padding:9px; }
+}
+@media print{ .wa-flotante{ display:none; } }
+#dia-ayuda{ margin:-6px 0 18px; }

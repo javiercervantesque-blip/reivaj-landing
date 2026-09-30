@@ -60,12 +60,12 @@
         await global.fetch(cfg.buzon, { method: 'POST', body: cuerpo, mode: 'no-cors' });
         return { ok: true, aCiegas: true };
       } catch (e2) {
-        return { ok: false, red: true, error: 'No hay conexión. Revisa tu internet e intenta otra vez.' };
+        return { ok: false, red: true, error: 'Sin conexión. Revise su internet e intente de nuevo.' };
       }
     }
     var j = null;
     try { j = await r.json(); } catch (e) { j = null; }
-    if (!j) return { ok: false, error: 'El gimnasio no contestó bien. Intenta otra vez en un momento.' };
+    if (!j) return { ok: false, error: 'No recibimos respuesta del gimnasio. Intente de nuevo en un momento.' };
     return j;
   }
 
@@ -81,16 +81,49 @@
   }
 
   // ─── Lista del celular ───────────────────────────────────────────────
+  // Cada link (el del dueño y el de cada maestra) trae su propia llave. De
+  // ella salen tres cosas: la llave para abrir, la de firmar y una seña
+  // corta que no revela nada, para encontrar su lista entre las demás.
+  async function baseDe(llaveLista) {
+    return sutil.importKey('raw', deB64url(llaveLista), 'HKDF', false, ['deriveBits']);
+  }
   async function derivar(llaveLista, para) {
-    var base = await sutil.importKey('raw', deB64url(llaveLista), 'HKDF', false, ['deriveBits']);
-    return sutil.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: enc.encode('reivaj-lista-' + para) }, base, 256);
+    return sutil.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: enc.encode('reivaj-lista-' + para) }, await baseDe(llaveLista), 256);
+  }
+  async function canalDe(llaveLista) {
+    var bits = await sutil.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: enc.encode('reivaj-lista-canal') }, await baseDe(llaveLista), 96);
+    return aB64url(bits);
   }
 
-  async function abrirLista(llaveLista, cerradaTexto) {
-    var s = JSON.parse(cerradaTexto);
+  async function descifrar(llaveLista, iv, c, adicional) {
     var k = await sutil.importKey('raw', await derivar(llaveLista, 'cifrar'), 'AES-GCM', false, ['decrypt']);
-    var claro = await sutil.decrypt({ name: 'AES-GCM', iv: deB64(s.iv), additionalData: enc.encode('reivaj-lista-v2') }, k, deB64(s.c));
+    var claro;
+    try {
+      claro = await sutil.decrypt({ name: 'AES-GCM', iv: deB64(iv), additionalData: enc.encode(adicional) }, k, deB64(c));
+    } catch (e) {
+      var err = new Error('La llave de este link no abre la lista.');
+      err.noAbre = true;
+      throw err;
+    }
     return JSON.parse(dec.decode(claro));
+  }
+
+  // v3: una lista por link, cada una con su seña. Si la lista es v3 y no
+  // trae la de este link, el link se quitó: contesta { quitado: true }.
+  // v2 (programa anterior): una sola lista, la del dueño.
+  async function abrirLista(llaveLista, cerradaTexto) {
+    var s = typeof cerradaTexto === 'string' ? JSON.parse(cerradaTexto) : cerradaTexto;
+    if (!s || typeof s !== 'object') throw new Error('La lista llegó vacía.');
+    if (s.v === 3) {
+      if (!Array.isArray(s.listas)) throw new Error('La lista no tiene el formato esperado.');
+      var canal = await canalDe(llaveLista);
+      var suya = s.listas.filter(function (x) { return x && x.canal === canal; })[0];
+      if (!suya) return { quitado: true };
+      var datos = await descifrar(llaveLista, suya.iv, suya.c, 'reivaj-lista-v3|' + canal);
+      if (datos && typeof datos === 'object') delete datos._r;
+      return datos;
+    }
+    return descifrar(llaveLista, s.iv, s.c, 'reivaj-lista-v2');
   }
 
   async function firmarLista(llaveLista, texto) {
@@ -110,6 +143,7 @@
     agenda: function () { return leer('agenda'); },
     lista: function () { return leer('lista'); },
     abrirLista: abrirLista,
+    canalDe: canalDe,
     firmarLista: firmarLista,
     huella: huella
   };

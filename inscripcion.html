@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Inscripción en línea | REIVAJ Gimnasia Artística</title>
-<meta name="description" content="Inscripción en línea a REIVAJ Gimnasia Artística: datos del alumno, contactos de emergencia, ficha médica y carta de seguridad firmada desde tu celular.">
+<meta name="description" content="Inscripción en línea a REIVAJ Gimnasia Artística: datos del alumno, contactos de emergencia, ficha médica y carta de seguridad firmada desde su celular.">
 <meta name="theme-color" content="#101E3C">
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="assets/icono-192.png">
@@ -17,20 +17,10 @@
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="reivaj-mark" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2.4"/>
-      <path d="M8.5 42A45 45 0 0 1 88 36" fill="none" stroke="#4DA6FF" stroke-width="4.6" stroke-linecap="round"/>
-    </symbol>
-  </defs>
-</svg>
-
 <header class="nav" id="nav">
   <div class="wrap nav__inner">
     <a class="brand" href="index.html" aria-label="REIVAJ Gimnasia Artística, inicio">
-      <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#reivaj-mark"/></svg>
-      <span class="brand__text"><span class="brand__word"></span><span class="brand__tag">Enjoy Gymnastics</span></span>
+      <svg class="brand__logo" aria-hidden="true"><use href="assets/logo-reivaj.svg#reivaj-wordmark"/></svg>
     </a>
     <a class="nav__volver" href="index.html">← Volver al inicio</a>
   </div>
@@ -40,16 +30,16 @@
   <div class="wrap">
     <header class="pagina__cab">
       <p class="eyebrow">Inscripción en línea</p>
-      <h1>Inscribe a tu hijo</h1>
-      <p class="lead">Seis pasos, unos diez minutos. Al final firmas la carta de seguridad con el dedo y te llevas tu copia. En recepción solo confirmamos grupo, horario y pago.</p>
+      <h1>Inscripción del alumno</h1>
+      <p class="lead">Seis pasos, alrededor de diez minutos. Al final firma la Carta de seguridad con el dedo y recibe su copia. En recepción solo confirmamos grupo, horario y forma de pago.</p>
     </header>
 
     <div class="nota nota--mal" id="sinConexion" hidden>
       La inscripción en línea todavía no está conectada con el gimnasio.
-      Escríbenos por <a data-whatsapp="Hola, quiero inscribir a mi hijo en REIVAJ." href="https://wa.me/523334566544" target="_blank" rel="noopener">WhatsApp</a> y te ayudamos.
+      Escríbanos por <a data-whatsapp="Hola, me gustaría inscribir a mi hijo en REIVAJ Gimnasia." href="https://wa.me/523334566544" target="_blank" rel="noopener">WhatsApp</a> y con gusto le ayudamos.
     </div>
 
-    <form id="inscripcion" class="tarjeta tarjeta--oro" novalidate>
+    <form id="inscripcion" class="tarjeta tarjeta--oro" method="post" novalidate>
       <ol class="pasos-barra" id="barra" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
 
       <!-- ─── 1 · Alumno ─────────────────────────────────── -->
@@ -90,7 +80,7 @@
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="curp">CURP <span class="opt">(si la tienes a la mano)</span></label>
+            <label for="curp">CURP <span class="opt">(si la tiene a la mano)</span></label>
             <input id="curp" name="curp" maxlength="18" autocomplete="off" style="text-transform:uppercase">
             <p class="error" data-error-for="curp"></p>
           </div>
@@ -137,7 +127,7 @@
       <fieldset class="paso" data-paso="2" hidden>
         <p class="paso-titulo">Paso 2 de 6</p>
         <h2>Padre, madre o tutor</h2>
-        <p class="sub" style="color:var(--ink-mute)">El tutor 1 es el responsable del pago y el contacto principal: por su WhatsApp te avisamos de una urgencia.</p>
+        <p class="sub" style="color:var(--ink-mute)">El tutor 1 es el responsable del pago y el contacto principal: a su WhatsApp le avisamos en caso de urgencia.</p>
         <div class="grupo">
           <p class="grupo__titulo">Tutor 1</p>
           <div class="field">
@@ -189,7 +179,7 @@
           </div>
           <p class="error" data-error-for="custodia"></p>
         </div>
-        <div class="nota" id="custodiaNota" hidden>Trae copia de la resolución a la Dirección cuando vengas a recepción. Es obligatoria para que podamos cumplirla.</div>
+        <div class="nota" id="custodiaNota" hidden>Traiga copia de la resolución a la Dirección cuando venga a recepción. Es obligatoria para que podamos cumplirla.</div>
       </fieldset>
 
       <!-- ─── 3 · Emergencias y quién lo recoge ─────────────── -->
@@ -213,7 +203,7 @@
           </div>
         </div>
         <h3>¿Quién puede recogerlo?</h3>
-        <p class="sub" style="color:var(--ink-mute);font-size:.92rem">Solo las personas de esta lista pueden llevárselo. Sin registro previo no se entrega, sin excepción. Incluye a los tutores si ellos lo recogen.</p>
+        <p class="sub" style="color:var(--ink-mute);font-size:.92rem">Solo las personas de esta lista pueden llevárselo. Sin registro previo no se entrega, sin excepción. Incluya a los tutores si ellos lo recogen.</p>
         <div id="autorizados"></div>
         <button type="button" class="btn-mas" id="masAutorizado">+ Agregar otra persona</button>
         <p class="error" data-error-for="autorizados"></p>
@@ -228,14 +218,14 @@
           <div class="field">
             <label for="sangre">Tipo de sangre <span aria-hidden="true">*</span></label>
             <select id="sangre" name="sangre" required>
-              <option value="">Elige</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>No lo sé</option>
+              <option value="">Elija</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>No lo sé</option>
             </select>
             <p class="error" data-error-for="sangre"></p>
           </div>
           <div class="field">
             <label for="servicio">Servicio médico <span aria-hidden="true">*</span></label>
             <select id="servicio" name="servicio" required>
-              <option value="">Elige</option><option>IMSS</option><option>ISSSTE</option><option>Seguro de gastos médicos</option><option>Particular</option><option>Ninguno</option>
+              <option value="">Elija</option><option>IMSS</option><option>ISSSTE</option><option>Seguro de gastos médicos</option><option>Particular</option><option>Ninguno</option>
             </select>
             <p class="error" data-error-for="servicio"></p>
           </div>
@@ -246,7 +236,7 @@
         </div>
         <div class="field">
           <label for="alergias">Alergias (a qué) <span aria-hidden="true">*</span></label>
-          <input id="alergias" name="alergias" required placeholder="Si no se conocen, escribe: ninguna">
+          <input id="alergias" name="alergias" required placeholder="Si no se conocen, escriba: ninguna">
           <p class="error" data-error-for="alergias"></p>
         </div>
         <div class="field">
@@ -274,7 +264,7 @@
       <fieldset class="paso" data-paso="5" hidden>
         <p class="paso-titulo">Paso 5 de 6</p>
         <h2>Permisos</h2>
-        <p class="sub" style="color:var(--ink-mute)">Tú decides cada uno. Negar un permiso no afecta la inscripción ni el trato. Se pueden cambiar por escrito cuando quieras.</p>
+        <p class="sub" style="color:var(--ink-mute)">Usted decide cada uno. Negar un permiso no afecta la inscripción ni el trato, y puede modificarlos por escrito cuando lo desee.</p>
         <h3>Uso de imagen</h3>
         <div id="permisosImagen"></div>
         <h3>Contacto físico técnico</h3>
@@ -285,7 +275,7 @@
             <label class="chip"><input type="radio" name="contactoFisico" value="no"><span>No lo autorizo</span></label>
           </div>
           <p class="error" data-error-for="contactoFisico"></p>
-          <p class="field__ayuda" id="contactoNota" hidden>Sin este permiso, la Dirección valorará contigo si puede entrenar en condiciones seguras.</p>
+          <p class="field__ayuda" id="contactoNota" hidden>Sin este permiso, la Dirección valorará con usted si puede entrenar en condiciones seguras.</p>
         </div>
         <h3>Avisos del gimnasio <span class="opt">(opcional)</span></h3>
         <label class="consent"><input type="checkbox" name="promociones"><span>Recibir avisos de eventos, muestras, cursos de verano y promociones.</span></label>
@@ -333,7 +323,7 @@
         <button type="button" class="btn btn--outline-dark" id="atras" hidden>Atrás</button>
         <span></span>
         <button type="button" class="btn btn--primary" id="siguiente">Siguiente</button>
-        <button type="submit" class="btn btn--primary" id="enviar" hidden>Enviar inscripción</button>
+        <button type="submit" class="btn btn--primary" id="enviar" hidden disabled>Enviar inscripción</button>
       </div>
       <p class="form__note" id="nota"></p>
     </form>
@@ -344,7 +334,7 @@
         <h3>Inscripción recibida</h3>
         <p id="listoTexto"></p>
         <p><button type="button" class="btn btn--primary" id="guardarCopia">Guardar mi copia de la carta</button></p>
-        <p class="field__ayuda">Se abre para imprimir: elige «Guardar como PDF» si no tienes impresora.</p>
+        <p class="field__ayuda">Se abre para imprimir: elija «Guardar como PDF» si no tiene impresora.</p>
         <p><a class="link-arrow" href="index.html">Volver al inicio <span aria-hidden="true">→</span></a></p>
       </div>
     </section>

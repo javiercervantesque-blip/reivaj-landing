@@ -95,7 +95,7 @@
         toggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
       });
       links.addEventListener('click', function (e) {
-        if (e.target.tagName === 'A') { links.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }
+        if (e.target.tagName === 'A') { links.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Abrir menú'); }
       });
     }
     var nav = document.getElementById('nav');
@@ -152,7 +152,7 @@
   }
 
   var FUENTES = [
-    ['', 'Elige una opción'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'],
+    ['', 'Elija una opción'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'],
     ['google', 'Google o Maps'], ['referido', 'Me lo recomendaron'], ['paso', 'Pasé por el gimnasio'],
     ['escuela', 'En su escuela'], ['evento', 'Los vi en una competencia'], ['regreso', 'Ya había estado antes'], ['otro', 'Otro']
   ];

@@ -22,14 +22,14 @@
   // ─── Catálogos ──────────────────────────────────────────────────────
   var PARENTESCOS = ['Madre', 'Padre', 'Abuela', 'Abuelo', 'Tía', 'Tío', 'Hermana', 'Hermano', 'Tutor legal', 'Otro'];
   form.querySelectorAll('[data-parentescos]').forEach(function (s) {
-    s.appendChild(R.el('option', { value: '', texto: 'Elige' }));
+    s.appendChild(R.el('option', { value: '', texto: 'Elija' }));
     PARENTESCOS.forEach(function (p) { s.appendChild(R.el('option', { value: p, texto: p })); });
   });
   R.FUENTES.forEach(function (f) { form.elements.fuente.appendChild(R.el('option', { value: f[0], texto: f[1] })); });
 
   var IMAGEN = [
     ['imagenInterna', 'Grabación técnica en clase.', 'Video y fotografía del alumno para análisis y corrección técnica, de uso interno del cuerpo técnico.'],
-    ['imagenFamilia', 'Envío a la familia.', 'Que ese material se te envíe por el WhatsApp oficial.'],
+    ['imagenFamilia', 'Envío a la familia.', 'Que ese material se le envíe por el WhatsApp oficial del gimnasio.'],
     ['imagenDifusion', 'Imagen no identificable en difusión.', 'Manos, pies, silueta a contraluz o plano de detalle sin rostro reconocible, en materiales de REIVAJ.'],
     ['resultados', 'Resultados deportivos.', 'Publicación del nombre del alumno y su resultado en competencia, sin fotografía de rostro.'],
     ['imagenExpediente', 'Material interno del expediente.', 'Fotografía del alumno en su credencial y expediente, de uso exclusivamente administrativo.']
@@ -113,61 +113,61 @@
   contAut.addEventListener('input', guardarBorrador);
 
   // ─── Reglas por paso ────────────────────────────────────────────────
-  var eligio = function (v) { return Boolean(v) || 'Elige una opción.'; };
+  var eligio = function (v) { return Boolean(v) || 'Elija una opción.'; };
   var texto = function (min, msg) { return function (v) { return String(v).length >= min || msg; }; };
   var tel = function (msg) { return function (v) { return Boolean(R.telefono10(v)) || msg; }; };
   var telOpcional = function (v) { return !v || Boolean(R.telefono10(v)) || 'El teléfono debe tener 10 dígitos.'; };
   var REGLAS = {
     1: {
-      nombres: texto(2, 'Escribe su nombre.'),
-      apellidoPaterno: texto(2, 'Escribe su apellido.'),
-      nacimiento: function (x) { var e = edadDe(x); return (e !== null && e >= 4 && e <= 18) || (e !== null && e >= 0 && e < 4 ? 'Recibimos niñas y niños desde los 4 años.' : 'Revisa la fecha de nacimiento.'); },
+      nombres: texto(2, 'Escriba su nombre.'),
+      apellidoPaterno: texto(2, 'Escriba su apellido.'),
+      nacimiento: function (x) { var e = edadDe(x); return (e !== null && e >= 4 && e <= 18) || (e !== null && e >= 0 && e < 4 ? 'Recibimos a niñas y niños a partir de los 4 años.' : 'Revise la fecha de nacimiento.'); },
       rama: eligio,
-      curp: function (x) { return !x || /^[A-Z]{4}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d$/.test(String(x).toUpperCase()) || 'La CURP tiene 18 letras y números. Revísala o déjala vacía.'; },
-      domicilio: texto(5, 'Escribe calle y número.'),
-      colonia: texto(3, 'Escribe la colonia.'),
+      curp: function (x) { return !x || /^[A-Z]{4}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d$/.test(String(x).toUpperCase()) || 'La CURP tiene 18 letras y números. Revísela o déjela vacía.'; },
+      domicilio: texto(5, 'Escriba calle y número.'),
+      colonia: texto(3, 'Escriba la colonia.'),
       experiencia: eligio
     },
     2: {
-      t1Nombre: texto(5, 'Escribe el nombre completo.'),
-      t1Parentesco: function (x) { return Boolean(x) || 'Elige el parentesco.'; },
-      t1Telefono: tel('Escribe un WhatsApp de 10 dígitos.'),
-      t1Correo: function (x) { return !x || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x) || 'Revisa el correo.'; },
+      t1Nombre: texto(5, 'Escriba el nombre completo.'),
+      t1Parentesco: function (x) { return Boolean(x) || 'Elija el parentesco.'; },
+      t1Telefono: tel('Escriba un WhatsApp de 10 dígitos.'),
+      t1Correo: function (x) { return !x || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x) || 'Revise el correo.'; },
       t2Telefono: telOpcional,
       custodia: eligio
     },
     3: {
-      e1Nombre: texto(3, 'Escribe el nombre.'),
-      e1Parentesco: texto(3, 'Escribe el parentesco.'),
-      e1Telefono: tel('Escribe un teléfono de 10 dígitos.'),
+      e1Nombre: texto(3, 'Escriba el nombre.'),
+      e1Parentesco: texto(3, 'Escriba el parentesco.'),
+      e1Telefono: tel('Escriba un teléfono de 10 dígitos.'),
       e2Telefono: telOpcional,
       autorizados: function () {
         var a = autorizados();
-        if (!a.length) return 'Agrega al menos a una persona.';
+        if (!a.length) return 'Agregue al menos a una persona.';
         if (a.some(function (x) { return x.nombre.length < 3 || !R.telefono10(x.telefono); })) return 'Cada persona necesita nombre y un teléfono de 10 dígitos.';
         return true;
       }
     },
     4: {
-      sangre: function (x) { return Boolean(x) || 'Elige una opción (puede ser «No lo sé»).'; },
-      servicio: function (x) { return Boolean(x) || 'Elige una opción (puede ser «Ninguno»).'; },
-      alergias: texto(2, 'Escribe cuáles, o «ninguna».'),
-      padecimientos: texto(2, 'Escribe cuáles, o «ninguno».'),
-      medicamentos: texto(2, 'Escribe cuáles, o «ninguno».'),
+      sangre: function (x) { return Boolean(x) || 'Elija una opción (puede ser «No lo sé»).'; },
+      servicio: function (x) { return Boolean(x) || 'Elija una opción (puede ser «Ninguno»).'; },
+      alergias: texto(2, 'Escriba cuáles, o «ninguna».'),
+      padecimientos: texto(2, 'Escriba cuáles, o «ninguno».'),
+      medicamentos: texto(2, 'Escriba cuáles, o «ninguno».'),
       consentimientoSalud: function (x) { return x === true || 'Sin este consentimiento no podemos inscribirlo: la ley lo pide para los datos de salud.'; }
     },
     5: (function () {
       var o = { contactoFisico: eligio };
-      IMAGEN.forEach(function (p) { o[p[0]] = function (x) { return Boolean(x) || 'Elige autorizo o no autorizo.'; }; });
+      IMAGEN.forEach(function (p) { o[p[0]] = function (x) { return Boolean(x) || 'Elija «Autorizo» o «No autorizo».'; }; });
       return o;
     })(),
     6: {
-      seguro: function (x) { return Boolean(x) || 'Elige si contratas el seguro.'; },
-      firmante: texto(5, 'Escribe tu nombre completo.'),
-      firmanteParentesco: function (x) { return Boolean(x) || 'Elige el parentesco.'; },
-      firma: function () { return (firma && firma.valida()) || 'Firma en el recuadro con el dedo.'; },
-      leida: function (x) { return x === true || 'Confirma que leíste la carta.'; },
-      firmaElectronica: function (x) { return x === true || 'Confirma tu firma electrónica.'; }
+      seguro: function (x) { return Boolean(x) || 'Indique si contrata el seguro.'; },
+      firmante: texto(5, 'Escriba su nombre completo.'),
+      firmanteParentesco: function (x) { return Boolean(x) || 'Elija el parentesco.'; },
+      firma: function () { return (firma && firma.valida()) || 'Firme en el recuadro con el dedo.'; },
+      leida: function (x) { return x === true || 'Confirme que leyó la carta.'; },
+      firmaElectronica: function (x) { return x === true || 'Confirme su firma electrónica.'; }
     }
   };
   function reglaDe(n) {
@@ -237,7 +237,7 @@
     if (!seguroNodo) seguroNodo = CF.opcionesSeguro('seguro');
     var ficha = R.el('div', {}, [
       R.el('div', { clase: 'carta__datos' }, fichaCarta().map(function (x) { return R.el('div', {}, [R.el('span', { texto: x[0] }), R.el('b', { texto: x[1] || '—' })]); })),
-      R.el('p', { clase: 'field__ayuda' }, ['Si algo no está bien, ', R.el('a', { href: '#', texto: 'corrígelo en la ficha médica', onclick: function (e) { e.preventDefault(); mostrar(4); } }), '.'])
+      R.el('p', { clase: 'field__ayuda' }, ['Si algo no está bien, ', R.el('a', { href: '#', texto: 'corríjalo en la ficha médica', onclick: function (e) { e.preventDefault(); mostrar(4); } }), '.'])
     ]);
     CF.pintarCarta($('carta'), datosCarta(), { seguro: seguroNodo, seccion4: ficha });
     if (!v('firmante')) form.elements.firmante.value = v('t1Nombre');
@@ -284,6 +284,8 @@
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!conectado) return;
+    // Enter o «Ir» del teclado antes del último paso: funciona como «Siguiente».
+    if (actual !== TOTAL) { if (revisarPaso(actual)) mostrar(actual + 1); return; }
     if (!revisarPaso(TOTAL)) return;
     var boton = $('enviar');
     boton.disabled = true;
@@ -297,12 +299,12 @@
       r = await window.Buzon.enviar('inscripcion', { enviado: cuando.toISOString(), datos: datos }, { hp: v('sitio'), t: Date.now() - cargada });
       r.datos = datos;
     } catch (err) {
-      r = { ok: false, error: 'No se pudo preparar el envío. Intenta otra vez.' };
+      r = { ok: false, error: 'No se pudo preparar el envío. Intente de nuevo.' };
     }
     boton.disabled = false;
     boton.textContent = 'Enviar inscripción';
     if (!r.ok) {
-      $('nota').textContent = (r.error || 'No se pudo enviar.') + ' Si sigue fallando, escríbenos por WhatsApp.';
+      $('nota').textContent = (r.error || 'No se pudo enviar.') + ' Si el problema continúa, escríbanos por WhatsApp.';
       $('nota').classList.add('form__note--mal');
       return;
     }
@@ -311,7 +313,7 @@
       parentesco: r.datos.carta.parentesco, huella: r.datos.carta.huella, folio: r.id || '',
       cuando: cuando.toLocaleString('es-MX', { timeZone: 'America/Mexico_City', dateStyle: 'long', timeStyle: 'short' })
     });
-    $('listoTexto').textContent = 'Recibimos la inscripción de ' + v('nombres') + '. Te escribimos por WhatsApp para confirmar grupo, horario y pago.';
+    $('listoTexto').textContent = 'Recibimos la inscripción de ' + v('nombres') + '. En recepción confirmamos grupo, horario y forma de pago.';
     form.hidden = true;
     $('listo').hidden = false;
     borrarBorrador();
@@ -355,4 +357,8 @@
 
   if (conectado) mostrar(recuperar(), false);
   else mostrar(1, false);
+  // El botón de enviar viene apagado en el HTML: así, si alguien da Enter
+  // antes de que cargue este script, el navegador no manda el formulario
+  // por su cuenta. Encendido, Enter pasa por el manejador de arriba.
+  if (conectado) $('enviar').disabled = false;
 })();

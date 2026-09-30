@@ -19,6 +19,7 @@ window.CONFIG = {
     dias: [1, 2, 3, 4, 5],   // 1 = lunes … 5 = viernes
     hora: '16:00',
     horaFin: '17:00',
+    horasNinos: ['16:00', '18:00'],  // los niños escogen una; las niñas van a la hora de arriba
     semanasAdelante: 3,
     sinClase: []             // fechas 'AAAA-MM-DD' sin clase de prueba
   }
