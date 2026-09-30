@@ -235,18 +235,18 @@
           <input id="afiliacion" name="afiliacion">
         </div>
         <div class="field">
-          <label for="alergias">Alergias (a qué) <span aria-hidden="true">*</span></label>
-          <input id="alergias" name="alergias" required placeholder="Si no se conocen, escriba: ninguna">
+          <label for="alergias">Alergias (a qué)</label>
+          <input id="alergias" name="alergias" placeholder="Si no tiene, déjelo en blanco">
           <p class="error" data-error-for="alergias"></p>
         </div>
         <div class="field">
-          <label for="padecimientos">Padecimientos o lesiones previas <span aria-hidden="true">*</span></label>
-          <input id="padecimientos" name="padecimientos" required placeholder="Asma, convulsiones, fracturas, cirugías… o: ninguno">
+          <label for="padecimientos">Padecimientos o lesiones previas</label>
+          <input id="padecimientos" name="padecimientos" placeholder="Asma, convulsiones, fracturas, cirugías… Si no tiene, déjelo en blanco">
           <p class="error" data-error-for="padecimientos"></p>
         </div>
         <div class="field">
-          <label for="medicamentos">Medicamentos que toma <span aria-hidden="true">*</span></label>
-          <input id="medicamentos" name="medicamentos" required placeholder="Nombre y horario, o: ninguno">
+          <label for="medicamentos">Medicamentos que toma</label>
+          <input id="medicamentos" name="medicamentos" placeholder="Nombre y horario. Si no toma, déjelo en blanco">
           <p class="error" data-error-for="medicamentos"></p>
         </div>
         <div class="field">
@@ -264,18 +264,13 @@
       <fieldset class="paso" data-paso="5" hidden>
         <p class="paso-titulo">Paso 5 de 6</p>
         <h2>Permisos</h2>
-        <p class="sub" style="color:var(--ink-mute)">Usted decide cada uno. Negar un permiso no afecta la inscripción ni el trato, y puede modificarlos por escrito cuando lo desee.</p>
         <h3>Uso de imagen</h3>
+        <p class="sub" style="color:var(--ink-mute)">Usted decide cada uno. Negar un permiso no afecta la inscripción ni el trato, y puede modificarlos por escrito cuando lo desee.</p>
         <div id="permisosImagen"></div>
-        <h3>Contacto físico técnico</h3>
+        <h3>Así trabajamos</h3>
         <div class="permiso">
-          <p>La gimnasia requiere contacto físico para el ayudaje, la corrección postural y la prevención de caídas. En REIVAJ ese contacto se hace siempre a la vista de terceros y nunca en privado; se limita a las zonas técnicamente necesarias —espalda, cintura, caderas, brazos y piernas—; se anuncia al alumno cuando la situación lo permite; nunca involucra zonas íntimas, y se detiene de inmediato si el alumno manifiesta incomodidad, comunicándolo al tutor.</p>
-          <div class="chips" role="radiogroup" aria-label="Contacto físico técnico">
-            <label class="chip"><input type="radio" name="contactoFisico" value="si" required><span>Lo autorizo</span></label>
-            <label class="chip"><input type="radio" name="contactoFisico" value="no"><span>No lo autorizo</span></label>
-          </div>
-          <p class="error" data-error-for="contactoFisico"></p>
-          <p class="field__ayuda" id="contactoNota" hidden>Sin este permiso, la Dirección valorará con usted si puede entrenar en condiciones seguras.</p>
+          <p><b>Uso interno.</b> Tomamos video y fotografía del alumno en clase para analizar y corregir su técnica, y su fotografía para la credencial y el expediente. Ese material es de uso interno del gimnasio y no se publica sin su permiso.</p>
+          <p><b>Contacto físico técnico.</b> La gimnasia requiere contacto físico para el ayudaje, la corrección postural y la prevención de caídas. En REIVAJ ese contacto se hace siempre a la vista de terceros y nunca en privado; se limita a las zonas técnicamente necesarias —espalda, cintura, caderas, brazos y piernas—; se anuncia al alumno cuando la situación lo permite; nunca involucra zonas íntimas, y se detiene de inmediato si el alumno manifiesta incomodidad, comunicándolo al tutor.</p>
         </div>
         <h3>Avisos del gimnasio <span class="opt">(opcional)</span></h3>
         <label class="consent"><input type="checkbox" name="promociones"><span>Recibir avisos de eventos, muestras, cursos de verano y promociones.</span></label>
@@ -333,8 +328,8 @@
         <div class="success__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Inscripción recibida</h3>
         <p id="listoTexto"></p>
-        <p><button type="button" class="btn btn--primary" id="guardarCopia">Guardar mi copia de la carta</button></p>
-        <p class="field__ayuda">Se abre para imprimir: elija «Guardar como PDF» si no tiene impresora.</p>
+        <p><button type="button" class="btn btn--primary" id="descargarPdf">Descargar mi carta en PDF</button></p>
+        <p><button type="button" class="btn btn--outline-dark" id="guardarCopia">Imprimirla</button></p>
         <p><a class="link-arrow" href="index.html">Volver al inicio <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
@@ -355,6 +350,7 @@
 <script src="buzon.js"></script>
 <script src="carta-texto.js"></script>
 <script src="firma.js"></script>
+<script src="pdf-carta.js"></script>
 <script src="inscripcion.js"></script>
 </body>
 </html>
