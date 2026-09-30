@@ -116,9 +116,11 @@
 
   // ─── Reglas por paso ────────────────────────────────────────────────
   var eligio = function (v) { return Boolean(v) || 'Elija una opción.'; };
-  var texto = function (min, msg) { return function (v) { return String(v).length >= min || msg; }; };
-  var tel = function (msg) { return function (v) { return Boolean(R.telefono10(v)) || msg; }; };
-  var telOpcional = function (v) { return !v || Boolean(R.telefono10(v)) || 'El teléfono debe tener 10 dígitos.'; };
+  // Texto con letras de verdad (no «..» ni «123»).
+  var texto = function (min, msg) { return function (v) { return (String(v).length >= min && R.conLetras(v, Math.min(min, 3))) || msg; }; };
+  var TEL_MAL = 'Revise el número: 10 dígitos, con lada (ej. 33 1234 5678).';
+  var tel = function (msg) { return function (v) { return R.telefonoValido(v) ? true : (R.telefono10(v) ? TEL_MAL : msg); }; };
+  var telOpcional = function (v) { return !v || Boolean(R.telefonoValido(v)) || TEL_MAL; };
   var REGLAS = {
     1: {
       nombres: texto(2, 'Escriba su nombre.'),
@@ -128,6 +130,7 @@
       curp: function (x) { return !x || /^[A-Z]{4}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d$/.test(String(x).toUpperCase()) || 'La CURP tiene 18 letras y números. Revísela o déjela vacía.'; },
       domicilio: texto(5, 'Escriba calle y número.'),
       colonia: texto(3, 'Escriba la colonia.'),
+      horas: eligio,
       experiencia: eligio
     },
     2: {
@@ -146,7 +149,7 @@
       autorizados: function () {
         var a = autorizados();
         if (!a.length) return 'Agregue al menos a una persona.';
-        if (a.some(function (x) { return x.nombre.length < 3 || !R.telefono10(x.telefono); })) return 'Cada persona necesita nombre y un teléfono de 10 dígitos.';
+        if (a.some(function (x) { return x.nombre.length < 3 || !R.conLetras(x.nombre, 3) || !R.telefonoValido(x.telefono); })) return 'Cada persona necesita nombre y un teléfono válido de 10 dígitos.';
         return true;
       }
     },
@@ -271,6 +274,7 @@
       consentimientoSalud: v('consentimientoSalud') === true,
       permisos: permisos,
       fuente: v('fuente'),
+      plan: { horas: Number(v('horas')) || null },
       carta: {
         documento: window.CARTA_SEGURIDAD.documento, version: window.CARTA_SEGURIDAD.version, huella: huella,
         seguro: v('seguro'), firmante: v('firmante'), parentesco: v('firmanteParentesco'),
