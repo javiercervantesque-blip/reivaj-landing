@@ -422,6 +422,8 @@ em{
 }
 .booking__contact{ padding-top:22px; border-top:1px solid var(--line); }
 .booking__contact p{ font-size:.9rem; color:var(--ink-mute); margin-bottom:.4rem; }
+.booking__lugar{ margin-top:16px; font-size:.9rem; color:var(--ink-mute); }
+.booking__lugar a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
 
 .booking__form{
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-l);
