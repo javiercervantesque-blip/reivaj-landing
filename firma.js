@@ -43,10 +43,13 @@
     caja.appendChild(lienzo);
     caja.appendChild(R.el('div', { clase: 'firma__linea' }));
     caja.appendChild(R.el('div', { clase: 'firma__guia', texto: 'Firme aquí con el dedo' }));
-    var borrar = R.el('button', { type: 'button', texto: 'Borrar y volver a firmar' });
-    var estado = R.el('span', { texto: '' });
+    // Dos salidas si se equivocó: quitar solo el último trazo (se le fue el
+    // dedo al final) o empezar de cero. Botones de tamaño de dedo, no un link.
+    var deshacer = R.el('button', { type: 'button', clase: 'firma__btn', texto: '↶ Deshacer', 'aria-label': 'Deshacer el último trazo', disabled: true });
+    var borrar = R.el('button', { type: 'button', clase: 'firma__btn', texto: '✕ Borrar todo', 'aria-label': 'Borrar todo y volver a firmar', disabled: true });
+    var estado = R.el('span', { clase: 'firma__estado', role: 'status', texto: '' });
     contenedor.appendChild(caja);
-    contenedor.appendChild(R.el('div', { clase: 'firma__acciones' }, [estado, borrar]));
+    contenedor.appendChild(R.el('div', { clase: 'firma__acciones' }, [estado, R.el('div', { clase: 'firma__botones' }, [deshacer, borrar])]));
 
     // k0: la forma del recuadro cuando se empezó a firmar (ver proporcion).
     var trazos = [], actual = null, inicio = null, fin = null, k0 = null;
@@ -70,10 +73,13 @@
         trazos = []; actual = null; inicio = fin = k0 = null;
         caja.classList.remove('firmado');
         estado.textContent = 'Se giró el celular: vuelva a firmar.';
+        botones();
         if (typeof api.alCambiar === 'function') api.alCambiar();
       }
       pintar();
     }
+    // Sin nada firmado no hay qué deshacer ni qué borrar.
+    function botones() { deshacer.disabled = borrar.disabled = !trazos.length; }
     function aPantalla(p) { return [p[0] / ANCHO * lienzo.width, p[1] / ALTO * lienzo.height]; }
     function pintar() {
       ctx.clearRect(0, 0, lienzo.width, lienzo.height);
@@ -103,12 +109,14 @@
       ev.preventDefault();
       if (actual && ev.pointerId !== dedo) return;
       dedo = ev.pointerId;
-      lienzo.setPointerCapture(ev.pointerId);
+      // Si el navegador no deja capturar el dedo, se firma igual.
+      try { lienzo.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
       if (!trazos.length) k0 = proporcion();
       actual = [punto(ev)];
       trazos.push(actual);
       if (!inicio) inicio = Date.now();
       caja.classList.add('firmado');
+      botones();
       pintar();
     });
     lienzo.addEventListener('pointermove', function (ev) {
@@ -126,11 +134,23 @@
     lienzo.addEventListener('pointerup', soltar);
     lienzo.addEventListener('pointercancel', soltar);
     function limpiar() {
-      trazos = []; inicio = fin = k0 = null; caja.classList.remove('firmado'); estado.textContent = '';
+      trazos = []; actual = null; dedo = null; inicio = fin = k0 = null; caja.classList.remove('firmado'); estado.textContent = '';
+      botones();
+      pintar();
+      if (typeof api.alCambiar === 'function') api.alCambiar();
+    }
+    // Quita solo el último trazo; si era el único, queda como recién abierto.
+    function deshacerTrazo() {
+      if (actual || !trazos.length) return;
+      trazos.pop();
+      if (!trazos.length) { limpiar(); return; }
+      estado.textContent = valida() ? 'Firma lista.' : '';
+      botones();
       pintar();
       if (typeof api.alCambiar === 'function') api.alCambiar();
     }
     borrar.addEventListener('click', limpiar);
+    deshacer.addEventListener('click', deshacerTrazo);
     global.addEventListener('resize', medir);
     setTimeout(medir, 0);
 

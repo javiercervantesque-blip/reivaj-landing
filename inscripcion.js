@@ -589,7 +589,7 @@
   function nombresPrevios() { return unir(previos.map(function (p) { return p.nombre || p.completo; })); }
 
   // Mientras se envía, el formulario no se puede tocar (ni «Atrás», ni
-  // «Borrar y volver a firmar», ni el link a la ficha médica). Donde el
+  // «Deshacer» y «Borrar todo» de la firma, ni el link a la ficha médica). Donde el
   // navegador no conoce «inert», los toques se detienen aquí.
   function bloquear(si) {
     enviando = si;
