@@ -235,7 +235,16 @@
   // ─── De quién es la carta (link con los datos del gimnasio) ─────────
   // La carta de quien no tiene CURP (su renglón del link la marca): el campo
   // queda, pero no se pide; si ya la tramitaron, se escribe y se revisa igual.
-  var sinCurp = function () { return Boolean(actual && actual.sinCurp); };
+  // Si escriben el nombre de otro hijo del link, la CURP se pide. Si corrigen
+  // el nombre (también el primero: «Isabela» → «Isabella»), no: un niño sin
+  // CURP no se queda sin poder firmar. Esa carta va sin código y alguien la
+  // revisa en el programa, que avisa si es de alguien sin la marca.
+  var sinCurp = function () {
+    if (!actual || !actual.sinCurp) return false;
+    var x = v('alumno');
+    if (mismaPersona(actual.nombre, x) || primera(actual.nombre) === primera(x)) return true;
+    return !familia.some(function (k) { return k !== actual && (mismaPersona(k.nombre, x) || primera(k.nombre) === primera(x)); });
+  };
   function verCurp() {
     var no = sinCurp();
     form.elements.curp.required = !no;
@@ -393,7 +402,7 @@
     // La CURP se revisa contra la fecha: al corregir la fecha se quita su aviso.
     if (n === 'nacimiento' && v('curp') && REGLAS.curp(v('curp')) === true) R.mostrarError(form, 'curp', '');
     if (n === 'parentesco') seguirAlFirmante();
-    if (n === 'alumno') alCambiarNombre();
+    if (n === 'alumno') { alCambiarNombre(); verCurp(); }
     var r = REGLAS[n];
     if (r && r(v(n)) === true) R.mostrarError(form, n, '');
     guardarEnUnRato();
@@ -420,6 +429,7 @@
     // Si escribieron el nombre de otro hijo del link, la carta (y si pide la
     // CURP) es la de ese, antes de revisar lo que falta.
     alCambiarNombre();
+    verCurp();
     pintar();
     var primero = null;
     Object.keys(REGLAS).forEach(function (k) {
@@ -661,6 +671,8 @@
     if (!actual && sigue && !o.campos.alumno) ponerAlumno(sigue);
     $('custodiaNota').hidden = v('custodia') !== 'si';
     verOtroTutor();
+    // Con el nombre que tenían escrito (si es el de otro hijo, la CURP se pide).
+    verCurp();
     pintar();
     seguro.actualizar();
   }
