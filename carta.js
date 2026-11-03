@@ -57,6 +57,41 @@
     codigo = m ? m[1] : familia.length ? familia[0].codigo : '';
   })();
   var delLink = Boolean(codigo);
+  // Las cartas del link que ya se mandaron desde este teléfono (2-nov-2026,
+  // lo pidió Javier): al volver a tocar el link en WhatsApp se abre otra
+  // pestaña, sin el borrador, y volvía a salir el hijo que ya se mandó. Se
+  // guarda solo una huella del código de cada carta (ni el código ni el
+  // nombre), por 120 días; un link nuevo (otro código) vuelve a pedirla.
+  var ENVIADAS = 'reivaj_cartas_enviadas';
+  var VIDA_ENVIADA = 120 * 24 * 60 * 60 * 1000;
+  function huellaCodigo(c) {
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0; i < c.length; i++) { var ch = c.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  function enviadas() {
+    try {
+      var l = JSON.parse(localStorage.getItem(ENVIADAS) || '[]');
+      return Array.isArray(l) ? l.filter(function (x) { return x && typeof x.h === 'string' && Math.abs(Date.now() - (Number(x.t) || 0)) < VIDA_ENVIADA; }) : [];
+    } catch (e) { return []; }
+  }
+  function yaEnviada(c) {
+    if (!c) return false;
+    var h = huellaCodigo(c);
+    return enviadas().some(function (x) { return x.h === h; });
+  }
+  function recordarEnviada(c) {
+    if (!c) return;
+    try {
+      var h = huellaCodigo(c);
+      var l = enviadas().filter(function (x) { return x.h !== h; });
+      l.push({ h: h, t: Date.now() });
+      localStorage.setItem(ENVIADAS, JSON.stringify(l.slice(-40)));
+    } catch (e) { /* sin almacenamiento: no pasa nada */ }
+  }
+  familia.forEach(function (k) { if (yaEnviada(k.codigo)) k.firmada = true; });
   // Otro link abierto en esta misma pestaña: el navegador solo cambia el «#».
   window.addEventListener('hashchange', function () { if (/(?:^#|&)[cf]=/.test(String(location.hash || ''))) location.reload(); });
 
@@ -263,12 +298,14 @@
     pintarFamilia();
     verCurp();
   }
+  // Solo salen los hijos que faltan: el que ya se mandó no se vuelve a ofrecer.
   function pintarFamilia() {
     var caja = $('familiaHijos');
-    $('familia').hidden = familia.length < 2;
+    var ver = familia.filter(function (k) { return !k.firmada || k === actual; });
+    $('familia').hidden = ver.length < 2;
     caja.innerHTML = '';
-    if (familia.length < 2) return;
-    familia.forEach(function (k) {
+    if (ver.length < 2) return;
+    ver.forEach(function (k) {
       var r = R.el('input', { type: 'radio', name: 'deQuien', value: k.codigo });
       r.checked = k === actual;
       r.disabled = k.firmada;
@@ -326,7 +363,8 @@
     if (marcado) marcado.focus();
     guardarBorrador();
   });
-  if (familia.length) { ponerAlumno(familia.filter(function (k) { return k.codigo === codigo; })[0] || familia[0]); pintar(); }
+  var pendientes = familia.filter(function (k) { return !k.firmada; });
+  if (pendientes.length) { ponerAlumno(pendientes.filter(function (k) { return k.codigo === codigo; })[0] || pendientes[0]); pintar(); }
 
   if (conectado && location.hash) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* sin historial: no pasa nada */ } }
   if (!conectado) {
@@ -530,6 +568,7 @@
     // el suyo (si venía en el link) o sin código. Del link, esta ya quedó
     // (si el nombre sigue siendo el suyo: con otro, el programa decide).
     if (deEste) deEste.firmada = true;
+    recordarEnviada(codigoEnvio);
     codigo = ''; actual = null;
     copias.push({ datos: copia, nombre: copia.alumno, extra: {
       seguro: r.datos.carta.seguro, aseguradora: r.datos.carta.aseguradora, ficha: ficha, firma: r.datos.carta.firma, firmante: r.datos.carta.firmante,
@@ -590,8 +629,9 @@
   // La del hermano: quien firma, su WhatsApp y las emergencias se quedan; lo
   // del alumno, su salud, el seguro y la firma se llenan de nuevo.
   // Con el link de la familia, sigue el hijo que falta, con su nombre.
-  $('otraCarta').addEventListener('click', function () {
+  function otraCarta() {
     $('listo').hidden = true;
+    $('yaEnviada').hidden = true;
     form.hidden = false;
     firma.medir();
     limpiarAlumno();
@@ -601,7 +641,24 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
     form.elements[sigue ? 'nacimiento' : 'alumno'].focus({ preventScroll: true });
     guardarBorrador();
-  });
+  }
+  $('otraCarta').addEventListener('click', otraCarta);
+  $('yaOtra').addEventListener('click', otraCarta);
+
+  // Se volvió a abrir el link y todas sus cartas ya se mandaron desde este
+  // teléfono: en vez de la carta vacía, el aviso (y por si hace falta,
+  // «Firmar la carta de otro hijo o hija», sin código, como siempre).
+  function todasEnviadas() { return delLink && (familia.length ? familia.every(function (k) { return k.firmada; }) : yaEnviada(codigo)); }
+  function mostrarYaEnviada() {
+    var nombres = familia.map(function (k) { return k.nombre; }), varios = nombres.length > 1;
+    $('yaTitulo').textContent = varios ? 'Cartas ya enviadas' : 'Carta ya enviada';
+    $('yaTexto').textContent = (varios
+      ? 'Ya recibimos las cartas de ' + nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1] + '. No hace falta llenarlas otra vez.'
+      : (nombres.length ? 'Ya recibimos la carta de ' + nombres[0] : 'Ya recibimos esta carta') + '. No hace falta llenarla otra vez.');
+    codigo = ''; actual = null;
+    form.hidden = true;
+    $('yaEnviada').hidden = false;
+  }
 
   // ─── Borrador en esta pestaña (sin firma) ───────────────────────────
   // Como en la inscripción: si se recarga o el celular cierra la pestaña
@@ -648,6 +705,7 @@
     if (delLink && suyo !== codigo && !familia.some(function (k) { return k.codigo === suyo; })) { borrarBorrador(); return; }
     if (!familia.length) familia = deLaFamilia(o.familia);
     else deLaFamilia(o.familia).forEach(function (x) { familia.forEach(function (k) { if (k.codigo === x.codigo && x.firmada) k.firmada = true; }); });
+    familia.forEach(function (k) { if (yaEnviada(k.codigo)) k.firmada = true; });
     if (/^[0-9a-f]{32}$/.test(String(o.envio || ''))) { envio = o.envio; envioDe = String(o.envioDe || ''); }
     if (suyo) codigo = suyo;
     actual = familia.filter(function (k) { return k.codigo === codigo; })[0] || null;
@@ -678,7 +736,11 @@
   }
   // Abierta con el link: se guarda de una vez, para que una recarga no pierda
   // el código ni a los hermanos (el «#» ya no está en la barra).
-  if (conectado) { recuperar(); if (delLink) guardarBorrador(); }
+  if (conectado) {
+    recuperar();
+    if (todasEnviadas()) mostrarYaEnviada();
+    else if (delLink) guardarBorrador();
+  }
 
   // El botón viene apagado en el HTML: así, si alguien da Enter antes de que
   // cargue este script, el navegador no manda el formulario por su cuenta.
