@@ -1,15 +1,15 @@
 /* Las reglas que la familia acepta al inscribirse (paso 6).
    Las genera el programa del gimnasio (herramientas/reglas-a-landing.js).
    No se editan a mano: si cambia una letra, el programa ya no las reconoce
-   como la v1.0. */
+   como la v1.1. */
 window.REGLAS_FAMILIA = {
   "documento": "reglas-familia",
-  "version": "1.0",
+  "version": "1.1",
   "documentos": [
-    "Reglamento Interno v2.2",
-    "Reglamento para Padres y Tutores v1.3",
-    "Política de Pagos y Cobranza v1.4",
-    "Tarifario Oficial 2027 v1.6"
+    "Reglamento Interno v2.3",
+    "Reglamento para Padres y Tutores v1.4",
+    "Política de Pagos y Cobranza v1.5",
+    "Tarifario Oficial 2027 v1.7"
   ],
   "intro": "Este es el resumen de lo más importante. Los documentos completos se los enviamos por WhatsApp junto con este link; si algo no coincide, manda el documento completo.",
   "partes": [
@@ -60,8 +60,7 @@ window.REGLAS_FAMILIA = {
             "La mensualidad es fija: no baja por días festivos, puentes, faltas ni por los cierres de vacaciones que anuncie el gimnasio.",
             "Quien se inscribe después del día 10 paga solo los días que restan de ese mes.",
             "El pago cuenta cuando el gimnasio recibe su comprobante por WhatsApp o le entrega su recibo. Nunca se le paga a un entrenador.",
-            "Con adeudo vencido, el alumno no compite ni cambia de horario.",
-            "**Si no puede pagar completo,** pida un convenio por escrito antes del día 10: da al menos el 30 % de lo que debe y cubre el resto en máximo 3 meses, sin dejar de pagar la mensualidad en curso. Mientras lo cumpla, el alumno sigue entrenando."
+            "Con adeudo vencido, el alumno no compite ni cambia de horario."
           ]
         },
         {
