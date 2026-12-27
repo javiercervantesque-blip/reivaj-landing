@@ -1,14 +1,14 @@
 /* Las reglas que la familia acepta al inscribirse (paso 6).
    Las genera el programa del gimnasio (herramientas/reglas-a-landing.js).
    No se editan a mano: si cambia una letra, el programa ya no las reconoce
-   como la v1.1. */
+   como la v1.3. */
 window.REGLAS_FAMILIA = {
   "documento": "reglas-familia",
-  "version": "1.1",
+  "version": "1.3",
   "documentos": [
     "Reglamento Interno v2.3",
     "Reglamento para Padres y Tutores v1.4",
-    "Política de Pagos y Cobranza v1.5",
+    "Política de Pagos y Cobranza v1.6",
     "Tarifario Oficial 2027 v1.7"
   ],
   "intro": "Este es el resumen de lo más importante. Los documentos completos se los enviamos por WhatsApp junto con este link; si algo no coincide, manda el documento completo.",
@@ -67,7 +67,6 @@ window.REGLAS_FAMILIA = {
           "titulo": "Faltas y bajas",
           "lista": [
             "Las faltas no se descuentan. Solo se reponen **con justificante médico**, dentro del mismo mes y si hay cupo.",
-            "Con incapacidad médica comprobada de más de 15 días se paga el 50 % de la mensualidad y se conserva el lugar.",
             "**Si va a faltar un mes completo,** puede apartar su lugar: avisa por escrito antes del día 25 del mes anterior y paga el 40 % de ese mes. Se puede una vez por ciclo.",
             "**La baja se avisa por escrito a recepción,** en persona o por WhatsApp, al menos 15 días antes de que termine el mes. Dejar de asistir no es darse de baja: la mensualidad se sigue generando.",
             "No se devuelven mensualidades ya pagadas, inscripción, uniformes ni cuotas de competencia."
