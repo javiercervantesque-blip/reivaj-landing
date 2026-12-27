@@ -1,5 +1,5 @@
 /* =========================================================
-   REIVAJ · Inscripción en línea (seis pasos)
+   REIVAJ · Inscripción en línea (siete pasos)
    Lo que se escribe aquí se cierra en este navegador y viaja
    cifrado al programa del gimnasio. El borrador vive solo en esta
    pestaña (se borra al cerrarla o al día sin tocarlo) y nunca guarda
@@ -21,7 +21,7 @@
   var pasos = [].slice.call(form.querySelectorAll('.paso'));
   var TOTAL = pasos.length;
   var actual = 1;
-  // En el paso 6, cuál carta se está viendo (una por alumno).
+  // En el último paso, cuál carta se está viendo (una por alumno).
   var cartaVista = 0;
   var MAX_HIJOS = 4;
   var $ = function (id) { return document.getElementById(id); };
@@ -53,6 +53,44 @@
     ['resultados', 'Resultados deportivos.', 'Publicación del nombre del alumno y su resultado en competencia.']
   ];
 
+  // ─── Las reglas del gimnasio (paso 6) ───────────────────────────────
+  // Se aceptan una vez por familia: una casilla para los reglamentos y otra
+  // para los pagos. El texto es el de reglas-texto.js, tal cual.
+  var REGLAS = window.REGLAS_FAMILIA;
+  (function pintarReglas() {
+    var cont = $('reglas');
+    cont.appendChild(R.el('p', { clase: 'sub', style: 'color:var(--ink-mute)' }, [REGLAS.intro + ' ¿No los recibió? ',
+      R.el('a', { href: R.enlaceWhatsApp('Hola, ¿me envían los reglamentos y la política de pagos?'), target: '_blank', rel: 'noopener', texto: 'Pídalos por WhatsApp' }), '.']));
+    REGLAS.partes.forEach(function (p) {
+      var caja = R.el('div', { clase: 'reglas' }, [R.el('h3', { texto: p.titulo })]);
+      if (p.clave === 'pagos') caja.appendChild(R.el('div', { clase: 'nota', id: 'susPagos' }));
+      p.grupos.forEach(function (g) {
+        caja.appendChild(R.el('h4', { texto: g.titulo }));
+        caja.appendChild(R.el('ul', {}, g.lista.map(function (x) { return R.el('li', {}, R.conNegritas(x)); })));
+      });
+      caja.appendChild(R.el('div', { clase: 'field' }, [
+        R.el('label', { clase: 'consent' }, [R.el('input', { type: 'checkbox', name: 'acepta_' + p.clave, required: true }), R.el('span', {}, R.conNegritas(p.acepto))]),
+        R.el('p', { clase: 'error', 'data-error-for': 'acepta_' + p.clave })
+      ]));
+      cont.appendChild(caja);
+    });
+    cont.appendChild(R.el('p', { clase: 'field__ayuda', texto: 'Documentos que acepta: ' + REGLAS.documentos.join(' · ') + '.' }));
+  })();
+  // Lo que va a pagar cada alumno, con las horas que escogió en el paso 1.
+  function mensualidadDe(h) {
+    var r = h.alumno.querySelector('input[name="horas_' + h.k + '"]:checked');
+    return r ? r.parentNode.querySelector('span').textContent.trim() : '';
+  }
+  function pintarSusPagos() {
+    var c = $('susPagos');
+    c.innerHTML = '';
+    hijos.forEach(function (h) {
+      c.appendChild(R.el('p', { style: 'margin:0 0 4px' }, [(hijos.length > 1 ? 'Mensualidad de ' + (nombreDe(h) || 'su hijo') : 'Su mensualidad') + ': ', R.el('b', { texto: mensualidadDe(h) || '—' })]));
+    });
+    c.appendChild(R.el('p', { style: 'margin:0' }, ['Inscripción: ', R.el('b', { texto: '$650' + (hijos.length > 1 ? ' por alumno' : '') }), ', incluye su leotardo o playera.' +
+      (hijos.length + previos.length > 1 ? ' El descuento por hermanos se aplica en recepción.' : '')]));
+  }
+
   // ─── ¿Está conectada la página con el gimnasio? ─────────────────────
   var cfg = window.CONFIG || {};
   var conectado = Boolean(cfg.buzon && cfg.llavePublica && window.Buzon && window.Buzon.disponible());
@@ -61,7 +99,7 @@
   // Cada hijo tiene una clave (1, 2, 3…) que no cambia aunque se quite
   // otro; sus campos llevan esa clave al final: nombres_1, sangre_2…
   // Por cada uno hay un bloque en el paso 1 (datos), el 4 (ficha médica),
-  // el 5 (permisos) y el 6 (su carta).
+  // el 5 (permisos) y el 7 (su carta). Las reglas (paso 6) son de la familia.
   var hijos = [];   // { k, alumno, salud, permisos, carta, firma, seguro }
   var siguienteClave = 1;
   var contAlumnos = $('alumnos'), contFichas = $('fichas'), contPermisos = $('permisosImagen'), contCartas = $('cartas');
@@ -349,7 +387,11 @@
       consentimientoSalud: function (x) { return x === true || 'Sin este consentimiento no podemos completar la inscripción: la ley lo exige para los datos de salud.'; }
     },
     5: {},
-    6: {}
+    6: {
+      acepta_reglamentos: function (x) { return x === true || 'Para inscribirse es necesario aceptar los reglamentos.'; },
+      acepta_pagos: function (x) { return x === true || 'Para inscribirse es necesario aceptar las reglas de pago.'; }
+    },
+    7: {}
   };
   // Lo de cada alumno (el nombre del campo sin su clave). `k`: de quién es.
   var POR_ALUMNO = {
@@ -380,7 +422,7 @@
       IMAGEN.forEach(function (p) { o[p[0]] = function (x) { return Boolean(x) || 'Elija «Autorizo» o «No autorizo».'; }; });
       return o;
     })(),
-    6: {
+    7: {
       seguro: function (x) { return Boolean(x) || 'Indique si contrata el seguro.'; },
       aseguradora: function (x, k) { return v('seguro_' + k) !== 'propio' || (String(x).length >= 2 && R.conLetras(x, 2)) || 'Escriba con qué aseguradora cuenta.'; },
       firmante: nombreYApellido('Escriba su nombre y apellido.'),
@@ -402,11 +444,11 @@
     return null;
   }
   // Los campos que se revisan en un paso, en el orden de la página. En el
-  // paso 6, solo los de la carta que se está viendo.
+  // último paso, solo los de la carta que se está viendo.
   function camposDelPaso(n) {
     var lista = [];
     var deAlumno = function (h) { Object.keys(POR_ALUMNO[n] || {}).forEach(function (c) { lista.push(c + '_' + h.k); }); };
-    if (n === 6) deAlumno(hijos[cartaVista]);
+    if (n === TOTAL) deAlumno(hijos[cartaVista]);
     else hijos.forEach(deAlumno);
     return n === 1 ? lista.concat(Object.keys(FAMILIA[1])) : Object.keys(FAMILIA[n]).concat(lista);
   }
@@ -459,6 +501,7 @@
         f.dataset.puesto = valoresFila(f);
       });
     }
+    if (n === 6) pintarSusPagos();
     if (n === TOTAL) prepararCarta(hijos[cartaVista]);
     if (desplazar !== false) {
       var arriba = form.getBoundingClientRect().top + window.scrollY - 96;
@@ -576,6 +619,13 @@
       permisos: permisos,
       fuente: v('fuente'),
       plan: { horas: Number(v('horas_' + k)) || null },
+      // Los reglamentos y las reglas de pago que aceptó (paso 6), con la huella
+      // del texto que leyó y la mensualidad que se le mostró.
+      reglas: {
+        documento: REGLAS.documento, version: REGLAS.version, huella: null, documentos: REGLAS.documentos,
+        reglamentos: v('acepta_reglamentos') === true, pagos: v('acepta_pagos') === true,
+        mensualidad: mensualidadDe(h), aceptadas: cuando.toISOString()
+      },
       // Hermanos inscritos en el mismo envío (el programa todavía no lo usa;
       // queda para ligarlos como familia).
       familia: hijos.length + previos.length > 1 ? { total: hijos.length + previos.length, hermanos: previos.map(function (p) { return p.completo || p.nombre; }).concat(hijos.filter(function (o) { return o !== h; }).map(function (o) { return nombreCompleto(o.k); })) } : null,
@@ -653,6 +703,7 @@
     var falla = null;
     try {
       var huella = await CF.huellaCarta();
+      var huellaReglas = await window.Buzon.huella(JSON.stringify(REGLAS));
       // El buzón descarta sin aviso lo que llega antes de 2.5 s de abierta la
       // página (la trampa para robots): tras una recarga, se espera ese rato.
       var falta = 2600 - (Date.now() - cargada);
@@ -660,6 +711,7 @@
       for (var i = 0; i < lote.length; i++) {
         var l = lote[i];
         l.datos.carta.huella = huella;
+        l.datos.reglas.huella = huellaReglas;
         var r = await window.Buzon.enviar('inscripcion', { enviado: cuando.toISOString(), datos: l.datos }, { hp: hp, t: Date.now() - cargada });
         if (!r.ok) { falla = r; break; }
         enviados[l.h.k] = true;

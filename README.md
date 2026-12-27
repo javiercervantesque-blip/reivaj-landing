@@ -10,7 +10,7 @@ camino lo puede leer.
 | Archivo | Qué es |
 |---|---|
 | `index.html` | Inicio: datos del gimnasio (horario, seguridad, cómo se inscribe, preguntas) y el formulario de **clase de prueba** (lunes a viernes; niñas a las 4:00 pm, niños a las 4:00 o a las 6:00 pm; el papá escoge el día). No enlaza a la inscripción ni a la carta |
-| `inscripcion.html` | **Inscripción en línea** (no enlazada ni indexada: se entra solo con el link que manda el gimnasio) en seis pasos: alumno, tutores, emergencias y quién lo recoge, ficha médica, permisos y la **Carta de seguridad y cobertura firmada con el dedo**. La familia se lleva su copia |
+| `inscripcion.html` | **Inscripción en línea** (no enlazada ni indexada: se entra solo con el link que manda el gimnasio) en siete pasos: alumno, tutores, emergencias y quién lo recoge, ficha médica, permisos, reglamentos y pagos (se aceptan) y la **Carta de seguridad y cobertura firmada con el dedo**. La familia se lleva su copia |
 | `carta.html` | La carta sola, para las familias que ya están inscritas (se firma cada ciclo y al subir de nivel). No enlazada ni indexada |
 | `asistencia.html` | **La lista del celular.** Privada: solo abre con un link personal que da el programa (la llave va después del `#` y nunca sale del celular). Cada link abre lo suyo: el de cada **maestra**, solo sus alumnas para pasar lista de su grupo (y anotar clases de prueba); el del **dueño**, su panel (Hoy · Semana · Alumnas · Maestras) y su lista, que cubre lo que ninguna maestra pasó; desde la ficha de una alumna, el dueño la pone en el grupo de una maestra (día y hora) o le quita una hora, y el programa lo aplica. Un link quitado deja de abrir. Se puede poner en la pantalla de inicio como app. No está enlazada ni se indexa |
 | `aviso-de-privacidad.html` | El Aviso de Privacidad 2027, tal cual el documento oficial |
@@ -40,6 +40,7 @@ Ya vinieron → WhatsApp). El de la carta, desde la ficha del alumno
 | `config.js` | **Lo único que se edita a mano:** WhatsApp, el link del buzón y la llave pública del programa (las dos últimas las da el programa en Configuración → Conexión con la página) |
 | `buzon.js` | Cierra cada envío en el navegador (RSA-OAEP 3072 + AES-256-GCM) y lo deja en el buzón. También abre la lista del celular que le toca a cada link (formato v3; abre también el v2 del programa anterior) y firma lo que se manda |
 | `carta-texto.js` | El texto de la carta v1.2. **No se edita a mano:** lo genera el programa (`herramientas/carta-a-landing.js`) y el programa compara la huella de lo firmado |
+| `reglas-texto.js` | Las reglas y pagos que acepta la familia en el paso 6 de la inscripción. **No se edita a mano:** lo genera el programa (`herramientas/reglas-a-landing.js`) |
 | `firma.js` | La carta en pantalla, el lienzo de firma y la copia para la familia |
 | `comun.js` | Navegación, fechas de Guadalajara, validación |
 | `script.js`, `inscripcion.js`, `carta.js`, `asistencia.js` | Cada página |

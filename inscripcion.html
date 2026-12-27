@@ -29,7 +29,7 @@
     <header class="pagina__cab">
       <p class="eyebrow">Inscripción en línea</p>
       <h1>Inscripción <span data-uno="del alumno" data-varios="de los alumnos">del alumno</span></h1>
-      <p class="lead">El registro consta de seis pasos y toma alrededor de diez minutos. Al final, firmará la Carta de seguridad con el dedo y recibirá su copia. En recepción confirmamos grupo, horario y forma de pago, y solicitamos una identificación oficial de la persona que firmó.</p>
+      <p class="lead">El registro consta de siete pasos y toma alrededor de diez minutos. Al final, firmará la Carta de seguridad con el dedo y recibirá su copia. En recepción confirmamos grupo, horario y forma de pago, y solicitamos una identificación oficial de la persona que firmó.</p>
     </header>
 
     <div class="nota nota--mal" id="sinConexion" hidden>
@@ -38,11 +38,11 @@
     </div>
 
     <form id="inscripcion" class="tarjeta tarjeta--oro" method="post" novalidate>
-      <ol class="pasos-barra" id="barra" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      <ol class="pasos-barra" id="barra" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
 
       <!-- ─── 1 · Alumno ─────────────────────────────────── -->
       <fieldset class="paso" data-paso="1">
-        <p class="paso-titulo">Paso 1 de 6</p>
+        <p class="paso-titulo">Paso 1 de 7</p>
         <h2>Datos <span data-uno="del alumno" data-varios="de los alumnos">del alumno</span></h2>
         <p class="sub" style="color:var(--ink-mute)">¿Inscribe a más de un hijo? Agréguelos aquí: los datos de la familia se piden una sola vez y firmará una carta por cada uno.</p>
         <div id="alumnos"></div>
@@ -146,7 +146,7 @@
 
       <!-- ─── 2 · Tutores ────────────────────────────────── -->
       <fieldset class="paso" data-paso="2" hidden>
-        <p class="paso-titulo">Paso 2 de 6</p>
+        <p class="paso-titulo">Paso 2 de 7</p>
         <h2>Padre, madre o tutor</h2>
         <p class="sub" style="color:var(--ink-mute)">El tutor 1 es el responsable del pago y el contacto principal: a su WhatsApp le avisamos en caso de urgencia.</p>
         <div class="grupo">
@@ -205,7 +205,7 @@
 
       <!-- ─── 3 · Emergencias y quién lo recoge ─────────────── -->
       <fieldset class="paso" data-paso="3" hidden>
-        <p class="paso-titulo">Paso 3 de 6</p>
+        <p class="paso-titulo">Paso 3 de 7</p>
         <h2>Emergencias y quién <span data-uno="lo" data-varios="los">lo</span> recoge</h2>
         <div class="grupo">
           <p class="grupo__titulo">Contacto de emergencia 1</p>
@@ -232,7 +232,7 @@
 
       <!-- ─── 4 · Salud ──────────────────────────────────── -->
       <fieldset class="paso" data-paso="4" hidden>
-        <p class="paso-titulo">Paso 4 de 6</p>
+        <p class="paso-titulo">Paso 4 de 7</p>
         <h2>Ficha médica</h2>
         <p class="sub" style="color:var(--ink-mute)">Declarar una condición no impide entrenar; permite hacerlo de forma segura. Esta información solo la consultan la Dirección y el entrenador del alumno. No solicitamos peso ni medidas.</p>
         <div id="fichas"></div>
@@ -292,7 +292,7 @@
 
       <!-- ─── 5 · Permisos ───────────────────────────────── -->
       <fieldset class="paso" data-paso="5" hidden>
-        <p class="paso-titulo">Paso 5 de 6</p>
+        <p class="paso-titulo">Paso 5 de 7</p>
         <h2>Permisos</h2>
         <h3>Uso de imagen</h3>
         <p class="sub" style="color:var(--ink-mute)">Usted decide sobre cada uno. Negar un permiso no afecta la inscripción ni el trato.</p>
@@ -312,9 +312,17 @@
         <label class="consent"><input type="checkbox" name="testimonios"><span>Que nos contacten para testimonios o reseñas sobre el gimnasio.</span></label>
       </fieldset>
 
-      <!-- ─── 6 · Carta de seguridad ─────────────────────── -->
+      <!-- ─── 6 · Reglamentos y pagos ────────────────────── -->
+      <!-- El texto sale de reglas-texto.js (lo genera el programa). -->
       <fieldset class="paso" data-paso="6" hidden>
-        <p class="paso-titulo">Paso 6 de 6<span id="cartaDe"></span></p>
+        <p class="paso-titulo">Paso 6 de 7</p>
+        <h2>Reglamentos y pagos</h2>
+        <div id="reglas"></div>
+      </fieldset>
+
+      <!-- ─── 7 · Carta de seguridad ─────────────────────── -->
+      <fieldset class="paso" data-paso="7" hidden>
+        <p class="paso-titulo">Paso 7 de 7<span id="cartaDe"></span></p>
         <!-- Una carta por alumno, cada una con su firma: se ven de una en una. -->
         <div id="cartas"></div>
         <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></div>
@@ -390,6 +398,7 @@
 <script src="comun.js"></script>
 <script src="buzon.js"></script>
 <script src="carta-texto.js"></script>
+<script src="reglas-texto.js"></script>
 <script src="firma.js"></script>
 <script src="pdf-carta.js"></script>
 <script src="inscripcion.js"></script>
