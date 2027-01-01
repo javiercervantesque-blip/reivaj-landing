@@ -424,7 +424,7 @@
     <div class="booking__copy reveal">
       <p class="eyebrow">Clase de prueba</p>
       <h2>Agende su clase de prueba sin costo</h2>
-      <p class="section__lead">Una sesión, de lunes a viernes. Usted elige el día y, para los niños, también el horario; nosotros le confirmamos por WhatsApp.</p>
+      <p class="section__lead">Una sesión, de lunes a viernes. Usted elige el día y la hora; nosotros le confirmamos por WhatsApp.</p>
 
       <ul class="includes">
         <li><strong>Una clase completa</strong> con un grupo real, no una demostración.</li>
@@ -487,8 +487,13 @@
           <p class="error" data-error-for="dia"></p>
         </div>
 
+        <div class="field" id="campoHoraNina" hidden>
+          <span class="label" id="horaNina-etiqueta"><span id="horaNina-texto">¿A qué hora?</span> <span aria-hidden="true">*</span></span>
+          <div class="chips" id="horasNina" role="radiogroup" aria-labelledby="horaNina-etiqueta"></div>
+          <p class="error" data-error-for="horaNina"></p>
+        </div>
         <div class="field" id="campoHora" hidden>
-          <span class="label" id="hora-etiqueta">¿A qué hora? <span aria-hidden="true">*</span></span>
+          <span class="label" id="hora-etiqueta"><span id="hora-texto">¿A qué hora?</span> <span aria-hidden="true">*</span></span>
           <div class="chips" id="horas" role="radiogroup" aria-labelledby="hora-etiqueta"></div>
           <p class="error" data-error-for="hora"></p>
         </div>

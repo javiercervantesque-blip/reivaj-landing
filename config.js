@@ -19,7 +19,9 @@ window.CONFIG = {
     dias: [1, 2, 3, 4, 5],   // 1 = lunes … 5 = viernes
     hora: '16:00',
     horaFin: '17:00',
-    horasNinos: ['16:00', '18:00'],  // los niños escogen una; las niñas van a la hora de arriba
+    horasNinos: ['16:00', '18:00'],  // los niños escogen una, cualquier día
+    horasNinas: ['16:00', '17:00', '18:00', '19:00'],  // las niñas escogen una…
+    ultimaNinas: { 2: '18:00', 4: '18:00' },  // …y martes (2) y jueves (4) la última es a las 6
     semanasAdelante: 3,
     sinClase: []             // fechas 'AAAA-MM-DD' sin clase de prueba
   }

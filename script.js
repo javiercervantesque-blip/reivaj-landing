@@ -76,52 +76,52 @@
     pintarHoras();
   }
 
-  // Niñas: una sola hora (la del programa). Niños: escogen entre las de horasNinos.
+  // Niñas y niños escogen su hora (31-dic-2026). Niños: las de horasNinos,
+  // cualquier día. Niñas: las de horasNinas, hasta la última de ese día de la
+  // semana (martes y jueves se acaba antes).
+  var base = (window.CONFIG && window.CONFIG.pruebas) || {};
   function horasNinos() {
-    var h = pruebas.horasNinos || (window.CONFIG && window.CONFIG.pruebas && window.CONFIG.pruebas.horasNinos);
+    var h = pruebas.horasNinos || base.horasNinos;
     return Array.isArray(h) && h.length ? h : [pruebas.hora || '16:00'];
+  }
+  function horasNinas(dia) {
+    var h = pruebas.horasNinas || base.horasNinas;
+    if (!Array.isArray(h) || !h.length) return [pruebas.hora || '16:00'];
+    var ultima = dia && (pruebas.ultimaNinas || base.ultimaNinas || {})[R.diaSemana(dia)];
+    return ultima ? h.filter(function (x) { return x <= ultima; }) : h;
   }
   function horaFinDe(h) {
     var p = String(h).split(':');
     return ('0' + ((+p[0] + 1) % 24)).slice(-2) + ':' + (p[1] || '00');
   }
-  // La hora de cada alumno: los niños, la que se escogió; las niñas, la del programa.
-  function horaDe(sexo) {
-    return sexo === 'm' ? R.valor(form, 'hora') : (pruebas.hora || '16:00');
+  function horaDe(sexo) { return sexo === 'm' ? R.valor(form, 'hora') : sexo === 'f' ? R.valor(form, 'horaNina') : ''; }
+  // Pinta las horas de un campo y devuelve la que estaba escogida y ya no hay.
+  function pintarOpciones(campo, cont, nombre, opciones, visible) {
+    var elegida = R.valor(form, nombre);
+    document.getElementById(cont).innerHTML = '';
+    document.getElementById(campo).hidden = !visible;
+    if (!visible) return '';
+    opciones.forEach(function (h) {
+      var input = R.el('input', { type: 'radio', name: nombre, value: h, required: true });
+      if (h === elegida || opciones.length === 1) input.checked = true;
+      document.getElementById(cont).appendChild(R.el('label', { clase: 'chip' }, [input, R.el('span', { texto: R.horaBonita(h) + ' a ' + R.horaBonita(horaFinDe(h)) })]));
+    });
+    return elegida && !R.valor(form, nombre) ? elegida : '';
   }
-  // Con hermanos, basta un niño para que se pregunte la hora (la de las
-  // niñas es una sola); con niñas y niños juntos la ayuda dice las dos.
+  // Con hermanos, cada rama escoge su hora; con niñas y niños juntos la
+  // pregunta dice de quién es.
   function pintarHoras() {
     var ramas = alumnos().map(function (a) { return a.sexo; });
-    var hayNino = ramas.indexOf('m') >= 0, hayNina = ramas.indexOf('f') >= 0;
-    var rama = hayNino ? 'm' : hayNina ? 'f' : '';
-    var campo = document.getElementById('campoHora');
-    var cont = document.getElementById('horas');
-    var ayuda = document.getElementById('dia-ayuda');
-    var elegida = R.valor(form, 'hora');
-    cont.innerHTML = '';
-    if (rama === 'm') {
-      var opciones = horasNinos();
-      opciones.forEach(function (h) {
-        var input = R.el('input', { type: 'radio', name: 'hora', value: h, required: true });
-        if (h === elegida || opciones.length === 1) input.checked = true;
-        cont.appendChild(R.el('label', { clase: 'chip' }, [input, R.el('span', { texto: R.horaBonita(h) + ' a ' + R.horaBonita(horaFinDe(h)) })]));
-      });
-      campo.hidden = opciones.length < 2;
-      var hf = pruebas.hora || '16:00';
-      var deNinas = hayNina ? 'Las niñas toman la clase de ' + R.horaBonita(hf) + ' a ' + R.horaBonita(pruebas.horaFin || horaFinDe(hf)) + '. ' : '';
-      ayuda.textContent = deNinas + (opciones.length < 2
-        ? (hayNina ? 'Los niños, de ' : 'La clase es de ') + R.horaBonita(opciones[0]) + ' a ' + R.horaBonita(horaFinDe(opciones[0])) + '.'
-        : hayNina ? 'Para los niños, elija el horario que mejor le acomode.' : 'Elija el horario que mejor le acomode.');
-    } else {
-      campo.hidden = true;
-      var h = pruebas.hora || '16:00';
-      ayuda.textContent = rama === 'f' ? 'La clase es de ' + R.horaBonita(h) + ' a ' + R.horaBonita(pruebas.horaFin || horaFinDe(h)) + '.' : 'La clase de prueba dura una hora.';
-    }
+    var hayNino = ramas.indexOf('m') >= 0, hayNina = ramas.indexOf('f') >= 0, dia = R.valor(form, 'dia');
+    document.getElementById('horaNina-texto').textContent = hayNino ? '¿A qué hora viene la niña?' : '¿A qué hora?';
+    document.getElementById('hora-texto').textContent = hayNina ? '¿A qué hora viene el niño?' : '¿A qué hora?';
+    var perdida = pintarOpciones('campoHoraNina', 'horasNina', 'horaNina', horasNinas(dia), hayNina);
+    pintarOpciones('campoHora', 'horas', 'hora', horasNinos(), hayNino);
+    R.mostrarError(form, 'horaNina', perdida ? 'Ese día no hay clase a las ' + R.horaBonita(perdida) + '. Elija otra hora.' : '');
   }
   form.addEventListener('change', function (e) {
     if (/^rama(_\d+)?$/.test(e.target.name)) pintarHoras();
-    if (e.target.name === 'dia') diaQuitado = false;
+    if (e.target.name === 'dia') { diaQuitado = false; pintarHoras(); }
   });
   /* Hermanos o primos: vienen el mismo día y los trae la misma persona.
      Cada uno llega al programa como su propia solicitud (el programa los
@@ -226,6 +226,7 @@
     },
     rama: function (v) { return Boolean(v) || 'Indique si es niña o niño.'; },
     dia: function (v) { return Boolean(v) || sinFechas || (diaQuitado ? 'Ese día ya no está disponible. Elija otro.' : 'Elija el día de la clase.'); },
+    horaNina: function () { return alumnos().every(function (a) { return a.sexo !== 'f' || a.hora; }) || 'Elija el horario.'; },
     hora: function () { return alumnos().every(function (a) { return a.sexo !== 'm' || a.hora; }) || 'Elija el horario.'; },
     aviso: function (v) { return v === true || 'Necesitamos su autorización para escribirle por WhatsApp.'; }
   };
@@ -245,7 +246,7 @@
   function nombresDeReglas() {
     var orden = ['tutor', 'telefono', 'alumno', 'edad', 'rama'];
     clavesExtra().forEach(function (k) { orden.push('alumno_' + k, 'edad_' + k, 'rama_' + k); });
-    return orden.concat(['dia', 'hora', 'aviso']);
+    return orden.concat(['dia', 'horaNina', 'hora', 'aviso']);
   }
   function revisar() {
     var primero = null;
